@@ -1,26 +1,353 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * Harvest Outreach Ministries International — design tokens.
+ * Documented in docs/DESIGN_SYSTEM.md. Change brand values here only.
+ */
+
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* ── Brand palette ─────────────────────────────────────────────── */
+  --color-kingdom: #22103a; /* deepest purple: dark grounds, overlays   */
+  --color-kingdom-900: #1a0c2d;
+  --color-royal: #4b1d72; /* royal purple: primary actions, accents   */
+  --color-royal-700: #5d2a8a;
+  --color-royal-100: #efe6f6;
+  --color-gold: #d4af37; /* champagne gold: on dark grounds only     */
+  --color-gold-soft: #e6cc7a;
+  --color-gold-deep: #8a6a12; /* gold text on light grounds (AA 5:1)      */
+  --color-champagne: #f7e7ce; /* tint for quiet sections                  */
+  --color-champagne-50: #fcf6ec;
+  --color-charcoal: #25212b; /* body text                                */
+  --color-stone: #6b6474; /* secondary text on white (AA 5.6:1)       */
+  --color-hairline: #e7e1ec;
+
+  /* ── shadcn semantic mapping ───────────────────────────────────── */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* ── Typography ────────────────────────────────────────────────── */
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cormorant), "Iowan Old Style", Georgia, serif;
+  --font-heading: var(--font-display);
+
+  /* Type scale (≈1.25 ratio for UI, fluid for display) */
+  --text-display-xl: clamp(3rem, 1.6rem + 6vw, 7rem);
+  --text-display-xl--line-height: 0.95;
+  --text-display-xl--letter-spacing: -0.02em;
+  --text-display-lg: clamp(2.5rem, 1.6rem + 3.6vw, 4.75rem);
+  --text-display-lg--line-height: 1;
+  --text-display-lg--letter-spacing: -0.015em;
+  --text-display-md: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+  --text-display-md--line-height: 1.05;
+  --text-display-md--letter-spacing: -0.01em;
+  --text-display-sm: clamp(1.625rem, 1.35rem + 1vw, 2.125rem);
+  --text-display-sm--line-height: 1.15;
+
+  /* ── Radius hierarchy: frames are crisp, controls are soft ────── */
+  --radius-frame: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+
+  /* ── Elevation (purple-tinted, never grey) ─────────────────────── */
+  --shadow-soft: 0 1px 2px rgb(34 16 58 / 0.06), 0 4px 16px -4px rgb(34 16 58 / 0.1);
+  --shadow-lift: 0 2px 4px rgb(34 16 58 / 0.06), 0 18px 40px -12px rgb(34 16 58 / 0.25);
+  --shadow-gold: 0 8px 24px -8px rgb(212 175 55 / 0.55);
+
+  /* ── Motion ────────────────────────────────────────────────────── */
+  --ease-gentle: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-page: cubic-bezier(0.65, 0, 0.35, 1);
+  --animate-marquee: marquee 40s linear infinite;
+
+  /* ── Layout ────────────────────────────────────────────────────── */
+  --breakpoint-xs: 25rem;
+  --container-site: 82rem;
+  --container-prose: 40rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --radius: 0.5rem;
+  --background: #ffffff;
+  --foreground: #25212b;
+  --card: #ffffff;
+  --card-foreground: #25212b;
+  --popover: #ffffff;
+  --popover-foreground: #25212b;
+  --primary: #4b1d72;
+  --primary-foreground: #ffffff;
+  --secondary: #f7e7ce;
+  --secondary-foreground: #22103a;
+  --muted: #f6f2f8;
+  --muted-foreground: #6b6474;
+  --accent: #efe6f6;
+  --accent-foreground: #22103a;
+  --destructive: #b42318;
+  --border: #e7e1ec;
+  --input: #d9d0e0;
+  --ring: #8a6a12;
+  --sidebar: #22103a;
+  --sidebar-foreground: #f4eefa;
+  --sidebar-primary: #d4af37;
+  --sidebar-primary-foreground: #22103a;
+  --sidebar-accent: #33194f;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgb(255 255 255 / 0.1);
+  --sidebar-ring: #d4af37;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01", "kern";
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-wrap: balance;
+    color: inherit;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  /* Cormorant defaults to old-style figures; dates and numbers need lining. */
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-variant-numeric: lining-nums;
+  }
+  ::selection {
+    background: #d4af37;
+    color: #22103a;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  /* One focus treatment everywhere: a two-tone ring visible on any ground. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: #d4af37;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* Page container with a 16px gutter on phones, growing with the viewport. */
+  .container-site {
+    width: 100%;
+    max-width: var(--container-site);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 3rem);
+  }
+
+  /* Small sentence-case label in gold. Used only where it carries meaning
+     (a date, a category) — never as decoration above every heading. */
+  .label-gold {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--color-gold-deep);
+  }
+  .on-dark .label-gold {
+    color: var(--color-gold);
+  }
+
+  /* Signature motif: the gilt fore-edge of a Bible — fine stacked gold lines. */
+  .gilt-edge {
+    background-image: repeating-linear-gradient(
+      90deg,
+      rgb(212 175 55 / 0.95) 0 1px,
+      rgb(212 175 55 / 0.35) 1px 3px
+    );
+  }
+  .gilt-rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #d4af37 18%, #d4af37 82%, transparent);
+  }
+
+  /* Animated underline for text links. */
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.4s var(--ease-gentle);
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible,
+  .link-underline[aria-current="page"] {
+    background-size: 100% 1px;
+  }
+
+  /* Prose for long-form church content. */
+  .prose-ministry {
+    max-width: var(--container-prose);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--color-charcoal);
+  }
+  .prose-ministry > * + * {
+    margin-top: 1.1em;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Bible intro gating (see components/loader/bible-intro.tsx) ───────── */
+html[data-intro="skip"] #bible-intro {
+  display: none;
+}
+#bible-intro {
+  /* Failsafe: never trap a visitor if JavaScript fails to run. */
+  animation: intro-failsafe 0.6s ease 4.5s forwards;
+}
+@keyframes intro-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+/* ── Hero carousel ───────────────────────────────────────────────────── */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes hero-kenburns {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes hero-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+[data-active="true"] .hero-rise {
+  animation: hero-rise 0.9s var(--ease-gentle) both;
+}
+[data-active="true"] .hero-kenburns {
+  animation: hero-kenburns 9s var(--ease-gentle) both;
+}
+.hero-progress {
+  animation-name: hero-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  /* The progress bar is the slideshow's clock; it must keep its real duration
+     if a reduced-motion visitor explicitly presses play. */
+  .hero-progress {
+    animation-duration: 7000ms !important;
+  }
+}
+
+/* ── Harvest Tribe Global globe ───────────────────────────────────────── */
+@keyframes globe-drift {
+  from {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(-1);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes globe-pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+.globe-drift {
+  animation: globe-drift 24s ease-in-out infinite;
+}
+.globe-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: globe-pulse 2.6s ease-out infinite;
 }

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1440" width="1080" height="1440" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1A0C2D"/>
+      <stop offset="0.55" stop-color="#2E1450"/>
+      <stop offset="1" stop-color="#4B1D72"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.28" r="0.6">
+      <stop offset="0" stop-color="#D4AF37" stop-opacity="0.42"/>
+      <stop offset="0.35" stop-color="#D4AF37" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#D4AF37" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0"/>
+    </filter>
+  </defs>
+  <rect width="1080" height="1440" fill="url(#bg)"/>
+  <rect width="1080" height="1440" fill="url(#glow)"/>
+  <g fill="none" stroke="#D4AF37" stroke-linecap="round"><circle cx="540" cy="420" r="330" stroke-width="1.6" stroke-opacity="0.55"/><ellipse cx="540" cy="420" rx="55.0" ry="330" stroke-width="1" stroke-opacity="0.2"/><ellipse cx="540" cy="420" rx="110.0" ry="330" stroke-width="1" stroke-opacity="0.2"/><ellipse cx="540" cy="420" rx="165.0" ry="330" stroke-width="1" stroke-opacity="0.2"/><ellipse cx="540" cy="420" rx="220.0" ry="330" stroke-width="1" stroke-opacity="0.2"/><ellipse cx="540" cy="420" rx="275.0" ry="330" stroke-width="1" stroke-opacity="0.2"/><line x1="294.0" y1="200.0" x2="786.0" y2="200.0" stroke-width="1" stroke-opacity="0.2"/><line x1="228.9" y1="310.0" x2="851.1" y2="310.0" stroke-width="1" stroke-opacity="0.2"/><line x1="210.0" y1="420.0" x2="870.0" y2="420.0" stroke-width="1" stroke-opacity="0.2"/><line x1="228.9" y1="530.0" x2="851.1" y2="530.0" stroke-width="1" stroke-opacity="0.2"/><line x1="294.0" y1="640.0" x2="786.0" y2="640.0" stroke-width="1" stroke-opacity="0.2"/></g>
+  <rect width="1080" height="1440" filter="url(#grain)"/>
+</svg>

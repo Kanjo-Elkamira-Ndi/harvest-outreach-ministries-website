@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1600" width="1600" height="1600" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1A0C2D"/>
+      <stop offset="0.55" stop-color="#2E1450"/>
+      <stop offset="1" stop-color="#4B1D72"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.55">
+      <stop offset="0" stop-color="#D4AF37" stop-opacity="0.42"/>
+      <stop offset="0.35" stop-color="#D4AF37" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#D4AF37" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="1600" fill="url(#bg)"/>
+  <rect width="1600" height="1600" fill="url(#glow)"/>
+  <g fill="none" stroke="#D4AF37" stroke-linecap="round"><circle cx="800" cy="800" r="560" stroke-width="1.6" stroke-opacity="0.55"/><ellipse cx="800" cy="800" rx="93.3" ry="560" stroke-width="1" stroke-opacity="0.2"/><ellipse cx="800" cy="800" rx="186.7" ry="560" stroke-width="1" stroke-opacity="0.2"/><ellipse cx="800" cy="800" rx="280.0" ry="560" stroke-width="1" stroke-opacity="0.2"/><ellipse cx="800" cy="800" rx="373.3" ry="560" stroke-width="1" stroke-opacity="0.2"/><ellipse cx="800" cy="800" rx="466.7" ry="560" stroke-width="1" stroke-opacity="0.2"/><line x1="382.6" y1="426.7" x2="1217.4" y2="426.7" stroke-width="1" stroke-opacity="0.2"/><line x1="272.0" y1="613.3" x2="1328.0" y2="613.3" stroke-width="1" stroke-opacity="0.2"/><line x1="240.0" y1="800.0" x2="1360.0" y2="800.0" stroke-width="1" stroke-opacity="0.2"/><line x1="272.0" y1="986.7" x2="1328.0" y2="986.7" stroke-width="1" stroke-opacity="0.2"/><line x1="382.6" y1="1173.3" x2="1217.4" y2="1173.3" stroke-width="1" stroke-opacity="0.2"/></g>
+  <rect width="1600" height="1600" filter="url(#grain)"/>
+</svg>

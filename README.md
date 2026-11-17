@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Harvest Outreach Ministries International — website
 
-## Getting Started
+Official website and administration for Harvest Outreach Ministries
+(Yaoundé, Cameroon). Built from the SRS in `docs/NEW HOMI SRS.docx`.
 
-First, run the development server:
+## Quick start
+
+Requirements: Node 20.9+ (developed on Node 24), Docker (for local Postgres).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env        # then set SEED_ADMIN_PASSWORD (12+ chars)
+npm install                 # also generates the Prisma client
+npm run db:up               # Postgres 16 on localhost:5433
+npm run db:migrate          # apply migrations
+npm run db:seed             # SRS data + clearly-marked demo data
+npm run dev                 # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The Bible intro plays on your first homepage visit. To see it again, run
+`localStorage.removeItem("homi:intro-seen")` in the browser console.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Script | Purpose |
+|---|---|
+| `dev` / `build` / `start` | Next.js |
+| `lint` / `typecheck` | ESLint / route typegen + `tsc` |
+| `db:up` | start local Postgres (Docker Compose) |
+| `db:migrate` / `db:deploy` | Prisma migrations (dev / production) |
+| `db:seed` / `db:reset` / `db:studio` | seed, reset, browse |
+| `placeholders` | regenerate abstract placeholder art |
 
-## Learn More
+## Environment variables
 
-To learn more about Next.js, take a look at the following resources:
+| Name | Required | Description |
+|---|---|---|
+| `DATABASE_URL` | yes | Postgres connection used by the app (pooled URL on Neon/Supabase) |
+| `DIRECT_URL` | for migrations on Neon/Supabase | Direct (non-pooled) URL used by Prisma Migrate |
+| `NEXT_PUBLIC_SITE_URL` | yes in production | Canonical URL for metadata and sitemap |
+| `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` / `SEED_ADMIN_NAME` | seed only | Initial super-administrator |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Documentation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `docs/REQUIREMENTS.md`: SRS checklist and ambiguities
+- `docs/ARCHITECTURE.md`: structure, caching, auth decision, security
+- `docs/DATABASE.md`: schema, relationships, deviations from the SRS
+- `docs/DESIGN_SYSTEM.md`: tokens, typography, components, motion
+- `docs/IMPLEMENTATION_PLAN.md`: phases and open decisions
+- `docs/CONTENT_REQUIREMENTS.md`: what the media team needs to supply
 
-## Deploy on Vercel
+## Status
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Phase 1 is complete: foundation, design system, homepage, public page
+structure, and the admin shell. The admin area is development-only until
+authentication ships in Phase 2. See `docs/IMPLEMENTATION_PLAN.md`.

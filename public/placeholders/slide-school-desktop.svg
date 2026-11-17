@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1260" width="2400" height="1260" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1A0C2D"/>
+      <stop offset="0.55" stop-color="#2E1450"/>
+      <stop offset="1" stop-color="#4B1D72"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.7" cy="0.35" r="0.55">
+      <stop offset="0" stop-color="#D4AF37" stop-opacity="0.42"/>
+      <stop offset="0.35" stop-color="#D4AF37" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#D4AF37" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0"/>
+    </filter>
+  </defs>
+  <rect width="2400" height="1260" fill="url(#bg)"/>
+  <rect width="2400" height="1260" fill="url(#glow)"/>
+  <g fill="none" stroke="#D4AF37" stroke-linecap="round"><path d="M1680 551.36 Q1425.2 410.24 1190 504.32 V833.6 Q1425.2 708.16 1680 864.96 Q1934.8 708.16 2170 833.6 V504.32 Q1934.8 410.24 1680 551.36 Z" stroke-width="2" stroke-opacity="0.6"/>
+  <line x1="1680" y1="551.36" x2="1680" y2="864.96" stroke-width="1.5" stroke-opacity="0.5"/><path d="M1680 567.04 Q1435 488.64 1229.2 520" stroke-width="1" stroke-opacity="0.18"/><path d="M1680 567.04 Q1925 488.64 2130.8 520" stroke-width="1" stroke-opacity="0.18"/><path d="M1680 610.944 Q1435 532.544 1229.2 563.904" stroke-width="1" stroke-opacity="0.18"/><path d="M1680 610.944 Q1925 532.544 2130.8 563.904" stroke-width="1" stroke-opacity="0.18"/><path d="M1680 654.848 Q1435 576.448 1229.2 607.808" stroke-width="1" stroke-opacity="0.18"/><path d="M1680 654.848 Q1925 576.448 2130.8 607.808" stroke-width="1" stroke-opacity="0.18"/><path d="M1680 698.752 Q1435 620.352 1229.2 651.712" stroke-width="1" stroke-opacity="0.18"/><path d="M1680 698.752 Q1925 620.352 2130.8 651.712" stroke-width="1" stroke-opacity="0.18"/><path d="M1680 742.656 Q1435 664.256 1229.2 695.616" stroke-width="1" stroke-opacity="0.18"/><path d="M1680 742.656 Q1925 664.256 2130.8 695.616" stroke-width="1" stroke-opacity="0.18"/><path d="M1680 786.56 Q1435 708.16 1229.2 739.52" stroke-width="1" stroke-opacity="0.18"/><path d="M1680 786.56 Q1925 708.16 2130.8 739.52" stroke-width="1" stroke-opacity="0.18"/></g>
+  <rect width="2400" height="1260" filter="url(#grain)"/>
+</svg>
