@@ -21,8 +21,8 @@ Ten photographs, now in `public/media/` (one held back in `media-inbox/`):
 
 - [ ] **Surname spelling.** The files say "Westley"; the SRS says "Rev. Ethel
       **Wesley**". The site uses the SRS spelling until this is confirmed.
-- [ ] **Apostle's full name.** The files give only the surname. The site
-      still shows "[full name to be confirmed]".
+- [x] **Apostle's full name.** Confirmed as Apostle Westley Munyah; used across
+      the site (founders copy and image alt text).
 - [ ] **Head church name.** The building's sign reads "THE HAND OF GOD", which
       matches none of the three SRS branches. What is this building called, and
       is it one of the branches? Captioned only "Our head church in Yaoundé".
@@ -53,7 +53,7 @@ the admin modules ship (Phase 4), after which administrators edit it directly.
 
 ## Leadership (FR-61, FR-62)
 
-- [ ] Apostle — **full name**, title, short biography (80–150 words). Portrait ✅ received.
+- [x] Apostle Westley Munyah — full name ✅, title ✅, short biography (80–150 words) still needed. Portrait ✅ received.
 - [ ] Rev. Ethel Wesley — confirm title and spelling, short biography. Portrait ✅ received.
 - [ ] Portraits: 4:5, at least 1200×1500, plain or softly lit background.
 
@@ -63,7 +63,7 @@ the admin modules ship (Phase 4), after which administrators edit it directly.
 - [ ] Mission statement.
 - [ ] Vision statement.
 - [ ] Core values (3–6, one line each).
-- [ ] Short welcome message from the Founders for first-time visitors (homepage).
+- [x] Short welcome message from the Founders for first-time visitors (homepage) — supplied by the media team (Nov 2026).
 
 ## Ministries and training (FR-31 – FR-35)
 

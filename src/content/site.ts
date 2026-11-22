@@ -77,18 +77,18 @@ export const founders = {
   /** Studio portrait of both Founders on a black backdrop (Nov 2026). */
   portrait: {
     url: "/media/founders/founders-portrait.jpg",
-    alt: "Portrait of the Apostle and Rev. Ethel Wesley, the Founders",
+    alt: "Portrait of Apostle Westley Munyah and Rev. Ethel Wesley, the Founders",
     width: 1080,
     height: 730,
   },
   people: [
     {
       title: "Apostle",
-      name: "[full name to be confirmed]",
+      name: "Westley Munyah",
       role: "Founder",
       bio: "[Short biography to be provided by the church media team.]",
       imageUrl: "/media/founders/apostle-preaching.jpg" as string | null,
-      imageAlt: "The Apostle preaching in ministerial robes",
+      imageAlt: "Apostle Westley Munyah preaching in ministerial robes",
       /** Focal point for portrait crops of a landscape photo. */
       imagePosition: "64% 30%",
     },
@@ -125,8 +125,17 @@ export const about = {
     "[Core value — to be confirmed]",
     "[Core value — to be confirmed]",
   ],
-  welcome:
-    "[A short welcome message from the Founders, introducing the ministry to first-time visitors — to be provided by the media team.]",
+  /** Supplied by the media team; shown on the homepage welcome section. */
+  welcome: {
+    greeting: "Welcome to Harvest Outreach Ministries International!",
+    paragraphs: [
+      "We are delighted to have you here. We believe your visit is not by chance, but by divine purpose. Our heart is to see lives transformed through the Word of God, encounter His presence, discover purpose, and grow in Him.",
+      "Whether you are seeking God, looking for a spiritual home, or longing to grow in your faith, you are welcome here. We pray that through this ministry, you will experience God’s love, be strengthened in faith, and walk in the fullness of His purpose for your life.",
+      "We look forward to welcoming you into our family. May you flourish in His presence!",
+    ],
+    signature: `With love, ${founders.people[0].title} ${founders.people[0].name} & ${founders.people[1].title} ${founders.people[1].name}`,
+    signOff: "Founders, Harvest Outreach Ministries",
+  },
 } as const;
 
 /** Ministries and departments (FR-31). Names and descriptions pending. */

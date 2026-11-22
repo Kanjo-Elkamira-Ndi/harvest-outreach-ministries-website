@@ -17,7 +17,7 @@ export const EVENT_MEDIA: Record<string, Media> = {
   },
   "ministers-conference-2026": {
     url: "/media/founders/apostle-ministering.jpg",
-    alt: "The Apostle ministering in gold and red robes as ministers worship behind him",
+    alt: "Apostle Westley Munyah ministering in gold and red robes as ministers worship behind him",
   },
   "gathering-of-kingdom-lions-2026": {
     url: "/media/services/candlelight-service-2.jpg",
@@ -42,7 +42,7 @@ export const SLIDE_MEDIA: Record<number, Required<Media>> = {
   },
   2: {
     url: "/media/founders/apostle-preaching.jpg",
-    alt: "The Apostle preaching in ministerial robes",
+    alt: "Apostle Westley Munyah preaching in ministerial robes",
     position: "62% 35%",
   },
   3: {

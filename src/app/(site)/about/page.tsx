@@ -79,7 +79,7 @@ export default function AboutPage() {
               </h2>
               <p className="mt-5 max-w-md text-lg leading-relaxed text-white/75">
                 The ministry was established by its Founders, {founders.people[0].title}{" "}
-                <Pending value={founders.people[0].name} /> and {founders.people[1].title} {founders.people[1].name},
+                {founders.people[0].name} and {founders.people[1].title} {founders.people[1].name},
                 who are based in {founders.basedIn}.
               </p>
             </div>
@@ -102,7 +102,7 @@ export default function AboutPage() {
             {founders.people.map((p) => (
               <article key={p.title + p.name}>
                 <h3 className="font-display text-3xl font-semibold text-white">
-                  {p.title} <Pending value={p.name} />
+                  {p.title} {p.name}
                 </h3>
                 <p className="mt-1 text-sm font-semibold text-gold">{p.role}</p>
                 <Pending as="p" value={p.bio} className="mt-4 block leading-relaxed text-white/75" />

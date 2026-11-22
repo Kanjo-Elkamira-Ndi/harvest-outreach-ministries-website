@@ -2,7 +2,6 @@ import Link from "next/link";
 import { about, founders, site } from "@/content/site";
 import { Button } from "@/components/ui/button";
 import { MediaImage } from "@/components/shared/media-image";
-import { Pending } from "@/components/shared/pending";
 import { ImageReveal, Reveal } from "@/components/motion/reveal";
 
 /**
@@ -16,10 +15,20 @@ export function WelcomeSection() {
     <section aria-labelledby="welcome-title" className="overflow-hidden bg-white py-24 md:py-32">
       <div className="container-site grid items-center gap-16 lg:grid-cols-12 lg:gap-12">
         <Reveal className="lg:col-span-5">
-          <h2 id="welcome-title" className="font-display text-display-md text-kingdom">
+          <p className="label-gold">A note from our Founders</p>
+          <h2 id="welcome-title" className="mt-3 font-display text-display-md text-kingdom">
             Welcome to {site.localName}
           </h2>
-          <Pending as="p" value={about.welcome} className="mt-6 block text-lg leading-relaxed text-charcoal/85" />
+          <div className="mt-6 space-y-4 text-base leading-relaxed text-charcoal/85">
+            <p className="font-medium text-kingdom">{about.welcome.greeting}</p>
+            {about.welcome.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+            <p className="pt-1 font-display text-lg text-kingdom">
+              <span className="italic">{about.welcome.signature}</span>
+              <span className="mt-1 block text-sm not-italic text-stone">{about.welcome.signOff}</span>
+            </p>
+          </div>
           <dl className="mt-10 divide-y divide-hairline border-y border-hairline">
             {[
               ["Where we gather", "Three branches across Yaoundé, Cameroon"],
@@ -58,7 +67,7 @@ export function WelcomeSection() {
             <div className="gilt-edge absolute top-8 -right-[5px] bottom-8 w-[5px]" aria-hidden />
             <figcaption className="mt-5 pl-1">
               <span className="block font-display text-xl leading-snug font-semibold text-kingdom sm:text-2xl">
-                {apostle.title} <Pending value={apostle.name} /> and {reverend.title} {reverend.name}
+                {apostle.title} {apostle.name} and {reverend.title} {reverend.name}
               </span>
               <span className="mt-1 block text-sm text-stone">Founders, based in {founders.basedIn}</span>
             </figcaption>
@@ -70,7 +79,7 @@ export function WelcomeSection() {
               <div className="relative h-full w-full">
                 <MediaImage
                   src="/media/founders/apostle-ministering.jpg"
-                  alt="The Apostle ministering during a service"
+                  alt="Apostle Westley Munyah ministering during a service"
                   fill
                   sizes="(min-width: 1024px) 20vw, 46vw"
                   style={{ objectPosition: "42% 35%" }}
