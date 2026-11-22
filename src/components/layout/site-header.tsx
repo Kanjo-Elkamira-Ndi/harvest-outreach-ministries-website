@@ -50,7 +50,7 @@ export function SiteHeader() {
           solid ? "h-16" : "h-20 lg:h-24",
         )}
       >
-        <Logo tone={solid ? "dark" : "light"} />
+        <Logo tone={solid ? "dark" : "light"} priority />
 
         <NavigationMenu.Root className="relative hidden xl:block" aria-label="Main">
           <NavigationMenu.List className="flex items-center gap-1">

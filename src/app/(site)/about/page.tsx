@@ -18,10 +18,25 @@ export default function AboutPage() {
 
       <section aria-labelledby="history" className="bg-white py-20 md:py-28">
         <div className="container-site grid gap-10 lg:grid-cols-12">
-          <h2 id="history" className="font-display text-display-md text-kingdom lg:col-span-4">Our history</h2>
-          <Reveal className="lg:col-span-7 lg:col-start-6">
-            <Pending as="p" value={about.history} className="prose-ministry block" />
-          </Reveal>
+          <div className="lg:col-span-5">
+            <h2 id="history" className="font-display text-display-md text-kingdom">Our history</h2>
+            <Reveal>
+              <Pending as="p" value={about.history} className="prose-ministry mt-6 block" />
+            </Reveal>
+          </div>
+          <figure className="lg:col-span-6 lg:col-start-7">
+            <ImageReveal from="right" className="relative aspect-[4/3] rounded-frame shadow-lift">
+              <div className="relative h-full w-full">
+                <MediaImage
+                  src={about.headChurch.url}
+                  alt={about.headChurch.alt}
+                  fill
+                  sizes="(min-width: 1024px) 45vw, 100vw"
+                />
+              </div>
+            </ImageReveal>
+            <figcaption className="mt-3 text-sm text-stone">{about.headChurch.caption}</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -50,30 +65,47 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="founders" className="bg-white py-20 md:py-28">
+      <section aria-labelledby="founders" className="on-dark relative isolate overflow-hidden bg-kingdom py-20 text-white md:py-28">
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 bg-[radial-gradient(55%_60%_at_75%_35%,rgba(212,175,55,.14),transparent_70%)]"
+        />
         <div className="container-site">
-          <h2 id="founders" className="font-display text-display-md text-kingdom">Our Founders</h2>
-          <p className="mt-4 max-w-2xl text-lg text-stone">The Founders of the ministry are based in {founders.basedIn}.</p>
-          <div className="mt-14 grid gap-16 md:grid-cols-2 md:gap-12">
+          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-5">
+              <p className="label-gold">Based in {founders.basedIn}</p>
+              <h2 id="founders" className="mt-3 font-display text-display-md text-white">
+                Our Founders
+              </h2>
+              <p className="mt-5 max-w-md text-lg leading-relaxed text-white/75">
+                The ministry was established by its Founders, {founders.people[0].title}{" "}
+                <Pending value={founders.people[0].name} /> and {founders.people[1].title} {founders.people[1].name},
+                who are based in {founders.basedIn}.
+              </p>
+            </div>
+            <figure className="relative lg:col-span-7">
+              <ImageReveal from="right" className="relative rounded-frame shadow-lift">
+                <MediaImage
+                  src={founders.portrait.url}
+                  alt={founders.portrait.alt}
+                  width={founders.portrait.width}
+                  height={founders.portrait.height}
+                  sizes="(min-width: 1024px) 55vw, 100vw"
+                  className="h-auto w-full"
+                />
+              </ImageReveal>
+              <div className="gilt-edge absolute top-10 -right-[5px] bottom-10 w-[5px]" aria-hidden />
+            </figure>
+          </div>
+
+          <div className="mt-16 grid gap-10 border-t border-white/15 pt-12 md:grid-cols-2 md:gap-16">
             {founders.people.map((p) => (
-              <article key={p.title + p.name} className="grid gap-6 sm:grid-cols-[14rem_1fr] md:grid-cols-1 lg:grid-cols-[15rem_1fr]">
-                <ImageReveal className="relative aspect-[4/5] rounded-frame">
-                  <div className="relative h-full w-full">
-                    <MediaImage
-                      src={p.imageUrl ?? "/placeholders/portrait-founder.svg"}
-                      alt={p.imageUrl ? `${p.title} ${p.name}` : `Portrait placeholder for ${p.title} ${p.name}`}
-                      fill
-                      sizes="(min-width: 768px) 15rem, 100vw"
-                    />
-                  </div>
-                </ImageReveal>
-                <div>
-                  <h3 className="font-display text-3xl font-semibold text-kingdom">
-                    {p.title} <Pending value={p.name} />
-                  </h3>
-                  <p className="mt-1 text-sm font-semibold text-gold-deep">{p.role}, based in {founders.basedIn}</p>
-                  <Pending as="p" value={p.bio} className="mt-4 block leading-relaxed text-charcoal/85" />
-                </div>
+              <article key={p.title + p.name}>
+                <h3 className="font-display text-3xl font-semibold text-white">
+                  {p.title} <Pending value={p.name} />
+                </h3>
+                <p className="mt-1 text-sm font-semibold text-gold">{p.role}</p>
+                <Pending as="p" value={p.bio} className="mt-4 block leading-relaxed text-white/75" />
               </article>
             ))}
           </div>

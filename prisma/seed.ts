@@ -17,6 +17,7 @@ import "dotenv/config";
 import { hash } from "@node-rs/argon2";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client";
+import { applyMedia } from "./media";
 
 const db = new PrismaClient({
   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL! }),
@@ -318,6 +319,9 @@ async function main() {
   const conferenceId = await seedEvents();
   await seedAnnouncements();
   await seedSlides(conferenceId);
+  // Official photography supplied by the media team (prisma/media.ts).
+  await applyMedia(db);
+  console.log("• Official photography applied");
 }
 
 main()

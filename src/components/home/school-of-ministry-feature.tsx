@@ -13,10 +13,11 @@ export function SchoolOfMinistryFeature() {
           <ImageReveal from="left" className="relative aspect-[4/3] rounded-frame shadow-lift sm:aspect-[16/10] lg:aspect-[4/5]">
             <div className="relative h-full w-full">
               <MediaImage
-                src="/placeholders/school-classroom.svg"
-                alt="Placeholder artwork for the School of Ministry"
+                src={schoolOfMinistry.image.url}
+                alt={schoolOfMinistry.image.alt}
                 fill
                 sizes="(min-width: 1024px) 38vw, 100vw"
+                style={{ objectPosition: schoolOfMinistry.image.position }}
               />
             </div>
           </ImageReveal>

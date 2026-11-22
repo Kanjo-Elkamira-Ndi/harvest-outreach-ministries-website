@@ -14,6 +14,7 @@ export async function Hero() {
       imageDesktopUrl: "/placeholders/slide-welcome-desktop.svg",
       imageMobileUrl: "/placeholders/slide-welcome-mobile.svg",
       imageAlt: "Placeholder artwork: light through an arched window",
+      imagePosition: null,
       ctaLabel: "About us",
       ctaLink: "/about",
     });

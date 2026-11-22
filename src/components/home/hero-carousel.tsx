@@ -180,6 +180,13 @@ export function HeroCarousel({ slides, title }: { slides: HeroSlide[]; title: st
                     <img
                       {...src.img}
                       className="hero-kenburns h-full w-full object-cover object-center"
+                      style={{
+                        ...src.img.style,
+                        // Focal point keeps the subject in frame on portrait phones,
+                        // and the slow push-in zooms towards it.
+                        objectPosition: slide.imagePosition ?? undefined,
+                        transformOrigin: slide.imagePosition ?? undefined,
+                      }}
                     />
                   </picture>
                 ) : null}

@@ -1,4 +1,4 @@
-import { site, socialLinks } from "@/content/site";
+import { brand, site, socialLinks } from "@/content/site";
 import { getActiveBranches } from "@/server/queries/branches";
 
 /** Renders a JSON-LD script. Content is JSON-serialized and `<` escaped. */
@@ -20,6 +20,7 @@ export async function organizationJsonLd() {
     name: site.name,
     alternateName: site.localName,
     url: site.url,
+    logo: `${site.url}${brand.emblem}`,
     description: site.description,
     address: { "@type": "PostalAddress", addressLocality: site.city, addressCountry: "CM" },
     sameAs: socialLinks.map((s) => s.href),

@@ -1,21 +1,60 @@
 # Content requirements (for the church media team)
 
+## Received — November 2026 (first photo batch)
+
+Ten photographs, now in `public/media/` (one held back in `media-inbox/`):
+
+| Used for | File |
+|---|---|
+| Founders together (homepage welcome) | `media/founders/founders-together.jpg` |
+| Apostle portrait (About), carousel slide 2 | `media/founders/apostle-preaching.jpg` |
+| Homepage welcome inset, Ministers Conference | `media/founders/apostle-ministering.jpg` |
+| Rev. Ethel portrait (About) | `media/founders/rev-ethel.jpg` |
+| Carousel slide 1, conference feature | `media/services/candlelight-worship.jpg` |
+| Carousel slide 3, Gathering of Kingdom Lions | `media/services/candlelight-service-2.jpg` |
+| Carousel slide 4, All Night Services | `media/services/candlelight-service-1.jpg` |
+| School of Ministry (homepage, page, event) | `media/services/teaching-service.jpg` |
+| About → history | `media/church/head-church.jpg` |
+| About → Our Founders (studio portrait) | `media/founders/founders-portrait.jpg` |
+
+### Questions raised by this batch
+
+- [ ] **Surname spelling.** The files say "Westley"; the SRS says "Rev. Ethel
+      **Wesley**". The site uses the SRS spelling until this is confirmed.
+- [ ] **Apostle's full name.** The files give only the surname. The site
+      still shows "[full name to be confirmed]".
+- [ ] **Head church name.** The building's sign reads "THE HAND OF GOD", which
+      matches none of the three SRS branches. What is this building called, and
+      is it one of the branches? Captioned only "Our head church in Yaoundé".
+- [ ] **Watermarked photo.** `Apostle Westley.jpg` carries a "DUNAMIS
+      WORSHIP CENTER" watermark, so it is held back in `media-inbox/`. Please
+      send an unwatermarked original if it should be used.
+- [ ] **Higher resolution.** The photos are 1,000–1,280px wide. They are fine on
+      phones and laptops but soft on large screens. Please send originals of at
+      least 2,400px wide, especially for the carousel.
+- [ ] **Harvest Tribe Global** (carousel slide 5) still uses placeholder art.
+
 Everything below is currently a visible placeholder on the site. Static copy is
 edited in `src/content/site.ts`; database content is in `prisma/seed.ts` until
 the admin modules ship (Phase 4), after which administrators edit it directly.
 
 ## Brand
 
-- [ ] Official logo (SVG preferred) and any brand guidelines. An interim
-      wordmark is in `components/layout/logo.tsx`.
+- [x] Official logo — received (JPEG on black), processed into transparent PNGs
+      and icons by `scripts/process-logo.mjs`. A vector (SVG/AI/EPS) original
+      would still be better for print and very large sizes.
+- [ ] **Logo "TV".** The emblem reads "H" with "TV" beside it. Is this the
+      church's own logo, or the Harvest TV media-arm logo? If the church has a
+      separate mark, please send it.
+- [ ] Is **"From Glory to Glory"** (in the logo) the ministry's official tagline?
 - [ ] Confirm the public name: "Harvest Outreach Ministries **International**"
       vs "Harvest Outreach Ministries **Yaoundé**" (both are used today).
-- [ ] Favicon / app icon (512×512 PNG).
+- [x] Favicon / app icon — generated from the logo emblem.
 
 ## Leadership (FR-61, FR-62)
 
-- [ ] Apostle — **full name**, title, short biography (80–150 words), portrait.
-- [ ] Rev. Ethel Wesley — confirm title, short biography, portrait.
+- [ ] Apostle — **full name**, title, short biography (80–150 words). Portrait ✅ received.
+- [ ] Rev. Ethel Wesley — confirm title and spelling, short biography. Portrait ✅ received.
 - [ ] Portraits: 4:5, at least 1200×1500, plain or softly lit background.
 
 ## About (FR-28, FR-29)

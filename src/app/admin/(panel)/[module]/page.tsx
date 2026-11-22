@@ -2,6 +2,8 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { adminModules } from "@/config/admin-navigation";
 import { adminIcons } from "@/components/admin/admin-icons";
+import { AccessDenied } from "@/components/admin/access-denied";
+import { authorizePage } from "@/server/auth/dal";
 
 export function generateStaticParams() {
   return adminModules.map((m) => ({ module: m.slug }));
@@ -19,6 +21,9 @@ async function ModulePlaceholder({ params }: { params: PageProps<"/admin/[module
   const { module } = await params;
   const mod = adminModules.find((m) => m.slug === module);
   if (!mod) notFound();
+  // Authorization is enforced here, not just by hiding sidebar links.
+  const { allowed } = await authorizePage(mod.roles);
+  if (!allowed) return <AccessDenied area={mod.label.toLowerCase()} />;
   const Icon = adminIcons[mod.icon];
   return (
     <div className="mx-auto max-w-6xl">
@@ -29,8 +34,8 @@ async function ModulePlaceholder({ params }: { params: PageProps<"/admin/[module
         </span>
         <p className="mt-4 font-display text-2xl font-semibold text-kingdom">Scheduled for Phase 4</p>
         <p className="mt-2 max-w-md text-stone">
-          Listing, search, create, edit and delete for {mod.label.toLowerCase()} ({mod.srs}) will be built after
-          authentication is in place.
+          Listing, search, create, edit and delete for {mod.label.toLowerCase()} ({mod.srs}) will be built in the
+          administration phase.
         </p>
       </div>
     </div>

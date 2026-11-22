@@ -4,7 +4,7 @@ import { footerNav } from "@/config/navigation";
 import { contact, founders, site, socialLinks } from "@/content/site";
 import { SocialIcon } from "@/components/shared/social-icons";
 import { Pending } from "@/components/shared/pending";
-import { Logo } from "./logo";
+import { BrandLockup } from "./logo";
 
 async function currentYear() {
   "use cache";
@@ -19,8 +19,11 @@ export async function SiteFooter() {
       <div className="gilt-rule" aria-hidden />
       <div className="container-site grid grid-cols-2 gap-x-6 gap-y-12 py-16 md:grid-cols-12 md:py-20">
         <div className="col-span-2 md:col-span-5">
-          <Logo tone="light" />
-          <p className="mt-6 max-w-sm leading-relaxed text-white/70">
+          <Link href="/" className="inline-block rounded-sm" aria-label={`${site.name} — home`}>
+            <BrandLockup className="w-32 md:w-36" sizes="144px" />
+          </Link>
+          <p className="mt-6 font-display text-2xl leading-tight font-semibold text-white">{site.name}</p>
+          <p className="mt-3 max-w-sm leading-relaxed text-white/70">
             A church family in {site.city}, {site.country}, with three branches, a School of Ministry, and Harvest
             Tribe Global coming soon to the USA. Our Founders are based in {founders.basedIn}.
           </p>

@@ -49,7 +49,7 @@ snake_case (`@@map`/`@map`) to match the SRS; Prisma models are PascalCase.
 | Services `start_time TIME` | `VARCHAR(5)` "HH:MM" | Prisma maps TIME to a JS Date pinned to 1970-01-01 with timezone pitfalls. Wall-clock strings in the branch's own zone are simpler and unambiguous; Zod will enforce the format. |
 | Branches `country` | `country_code CHAR(2)` + `timezone` | ISO grouping (FR-60), zone labels (FR-66) |
 | — | `address`, `city`, `contact_email`, `description`, `image_url`, `expected_launch`, `display_order` | FR-56, FR-64 |
-| Carousel — | `eyebrow`, `image_alt`, `event_id` | context line, accessibility, FR-52 |
+| Carousel — | `eyebrow`, `image_alt`, `event_id`, `image_position` | context line, accessibility, FR-52, focal point for phone crops |
 
 ## Reference numbers (Phase 3)
 
@@ -72,6 +72,14 @@ npm run db:deploy    # apply migrations in production (CI)
 Neon/Supabase: set `DATABASE_URL` to the pooled URL and `DIRECT_URL` to the
 direct URL, then run `npm run db:deploy`. Backups (NFR-30) come from the
 provider's point-in-time recovery.
+
+## Content updates without the admin
+
+Until the admin modules ship (Phase 4), official content arrives as small,
+idempotent data scripts. `prisma/media.ts` maps the media team's photographs to
+events and slides; `applyMedia()` runs at the end of the seed and from
+`npx tsx prisma/media-2026-11.ts` for existing databases. It only replaces
+images still pointing at `/placeholders/`, so admin edits are never overwritten.
 
 ## Seed data
 

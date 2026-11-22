@@ -187,6 +187,9 @@ model CarouselSlide {
   imageDesktopUrl String        @map("image_desktop_url") @db.VarChar(500)
   imageMobileUrl  String        @map("image_mobile_url") @db.VarChar(500)
   imageAlt        String        @map("image_alt") @db.VarChar(200)
+  /// CSS object-position focal point, e.g. "60% 40%". Matters most on phones,
+  /// where landscape photos are cropped to a portrait frame.
+  imagePosition   String?       @map("image_position") @db.VarChar(20)
   ctaLabel        String        @map("cta_label") @db.VarChar(40)
   ctaLink         String        @map("cta_link") @db.VarChar(500)
   displayOrder    Int           @default(0) @map("display_order")

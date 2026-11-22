@@ -5,6 +5,11 @@ import { MediaImage } from "@/components/shared/media-image";
 import { Pending } from "@/components/shared/pending";
 import { ImageReveal, Reveal } from "@/components/motion/reveal";
 
+/**
+ * Welcome + Founders (FR-01, FR-61/62). The Founders' joint portrait leads;
+ * an inset of the Apostle ministering adds movement without a second
+ * competing portrait.
+ */
 export function WelcomeSection() {
   const [apostle, reverend] = founders.people;
   return (
@@ -37,31 +42,41 @@ export function WelcomeSection() {
           </div>
         </Reveal>
 
-        <div className="relative lg:col-span-7">
-          <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:pl-10">
-            {[apostle, reverend].map((p, i) => (
-              <figure key={p.title + p.name} className={i === 1 ? "mt-16 sm:mt-24" : undefined}>
-                <ImageReveal from={i === 0 ? "bottom" : "left"} className="relative aspect-[4/5] rounded-frame">
-                  <div className="relative h-full w-full">
-                    <MediaImage
-                      src={p.imageUrl ?? "/placeholders/portrait-founder.svg"}
-                      alt={p.imageUrl ? `${p.title} ${p.name}` : `Portrait placeholder for ${p.title} ${p.name}`}
-                      fill
-                      sizes="(min-width: 1024px) 28vw, 45vw"
-                    />
-                  </div>
-                </ImageReveal>
-                {i === 0 ? (
-                  <div className="gilt-edge -mt-px h-[4px] w-full" aria-hidden />
-                ) : null}
-                <figcaption className="mt-4">
-                  <div className="font-display text-xl leading-tight font-semibold text-kingdom sm:text-2xl">
-                    {p.title} <Pending value={p.name} />
-                  </div>
-                  <div className="mt-1 text-sm text-stone">{p.role}</div>
-                </figcaption>
-              </figure>
-            ))}
+        <div className="relative lg:col-span-6 lg:col-start-7">
+          <figure className="relative ml-auto w-[82%] sm:w-[70%] lg:w-[78%]">
+            <ImageReveal from="bottom" className="relative aspect-[3/4] rounded-frame shadow-lift">
+              <div className="relative h-full w-full">
+                <MediaImage
+                  src={founders.photo.url}
+                  alt={founders.photo.alt}
+                  fill
+                  sizes="(min-width: 1024px) 36vw, (min-width: 640px) 60vw, 82vw"
+                  style={{ objectPosition: "50% 20%" }}
+                />
+              </div>
+            </ImageReveal>
+            <div className="gilt-edge absolute top-8 -right-[5px] bottom-8 w-[5px]" aria-hidden />
+            <figcaption className="mt-5 pl-1">
+              <span className="block font-display text-xl leading-snug font-semibold text-kingdom sm:text-2xl">
+                {apostle.title} <Pending value={apostle.name} /> and {reverend.title} {reverend.name}
+              </span>
+              <span className="mt-1 block text-sm text-stone">Founders, based in {founders.basedIn}</span>
+            </figcaption>
+          </figure>
+
+          {/* Inset: the Apostle ministering */}
+          <div className="absolute bottom-24 left-0 w-[46%] sm:bottom-28 sm:w-[40%] lg:-left-6 lg:w-[44%]">
+            <ImageReveal from="left" className="relative aspect-[4/3] rounded-frame shadow-lift ring-[6px] ring-white">
+              <div className="relative h-full w-full">
+                <MediaImage
+                  src="/media/founders/apostle-ministering.jpg"
+                  alt="The Apostle ministering during a service"
+                  fill
+                  sizes="(min-width: 1024px) 20vw, 46vw"
+                  style={{ objectPosition: "42% 35%" }}
+                />
+              </div>
+            </ImageReveal>
           </div>
         </div>
       </div>

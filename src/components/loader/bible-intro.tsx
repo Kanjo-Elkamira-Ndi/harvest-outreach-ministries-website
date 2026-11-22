@@ -2,6 +2,7 @@
 
 import { AnimatePresence, m } from "motion/react";
 import { useCallback, useEffect, useState } from "react";
+import { brand } from "@/content/site";
 
 /**
  * Signature intro: a closed Bible opens, its leaves turn, and gold light
@@ -20,8 +21,10 @@ import { useCallback, useEffect, useState } from "react";
  */
 
 const STORAGE_KEY = "homi:intro-seen";
+/** Must match the `intro-failsafe` animation delay in globals.css. */
+const FAILSAFE_MS = 4500;
 
-export const INTRO_BOOT_SCRIPT = `(function(){try{var d=document.documentElement;var skip=location.pathname!=="/"||window.matchMedia("(prefers-reduced-motion: reduce)").matches||localStorage.getItem("${STORAGE_KEY}");if(skip){d.setAttribute("data-intro","skip")}else{d.setAttribute("data-intro","play")}}catch(e){document.documentElement.setAttribute("data-intro","skip")}})();`;
+export const INTRO_BOOT_SCRIPT = `(function(){try{var d=document.documentElement;var skip=location.pathname!=="/"||window.matchMedia("(prefers-reduced-motion: reduce)").matches||localStorage.getItem("${STORAGE_KEY}");if(skip){d.setAttribute("data-intro","skip")}else{d.setAttribute("data-intro","play");window.__homiIntroStart=performance.now()}}catch(e){document.documentElement.setAttribute("data-intro","skip")}})();`;
 
 const EASE_PAGE = [0.45, 0, 0.2, 1] as const;
 const EASE_SOFT = [0.22, 1, 0.36, 1] as const;
@@ -96,8 +99,15 @@ export function BibleIntro() {
 
   useEffect(() => {
     const mode = document.documentElement.getAttribute("data-intro");
+    // On a slow connection the CSS failsafe may already have hidden the
+    // overlay by the time JavaScript runs. Playing then would only lock
+    // scrolling behind an invisible layer, so skip straight to the site.
+    // The failsafe's clock starts when the overlay is parsed (recorded by the
+    // boot script just before it), not at navigation start.
+    const start = (window as Window & { __homiIntroStart?: number }).__homiIntroStart ?? 0;
+    const tooLate = performance.now() - start > FAILSAFE_MS - 600;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- sync with pre-hydration decision
-    setPhase(mode === "play" ? "play" : "done");
+    setPhase(mode === "play" && !tooLate ? "play" : "done");
   }, []);
 
   useEffect(() => {
@@ -259,14 +269,19 @@ export function BibleIntro() {
               </m.div>
             </div>
 
-            <m.p
-              className="mt-10 max-w-[18rem] text-center font-display text-xl leading-tight font-medium text-champagne sm:text-2xl"
+            <m.div
+              className="mt-9 flex flex-col items-center"
               initial={{ opacity: 0, y: 8 }}
               animate={phase === "play" ? { opacity: 1, y: 0 } : undefined}
               transition={{ duration: 0.8, ease: EASE_SOFT, delay: T.caption }}
             >
-              Harvest Outreach Ministries International
-            </m.p>
+              {/* Plain <img>: tiny, already sized, and must not wait on the image optimizer. */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={brand.emblemSmall} alt="" width={56} height={56} className="size-14" />
+              <p className="mt-4 max-w-[18rem] text-center font-display text-xl leading-tight font-medium text-champagne sm:text-2xl">
+                Harvest Outreach Ministries International
+              </p>
+            </m.div>
           </m.div>
 
           <button

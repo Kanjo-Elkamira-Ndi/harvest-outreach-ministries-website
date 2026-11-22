@@ -25,6 +25,22 @@ export const site = {
   timezone: "Africa/Douala",
 } as const;
 
+/**
+ * Official logo (media team, November 2026), processed by
+ * scripts/process-logo.mjs from media-inbox/logo-source.jpg.
+ * Note: the emblem includes "TV" — confirm whether this is the church's
+ * own mark or the Harvest TV media-arm logo (CONTENT_REQUIREMENTS.md).
+ */
+export const brand = {
+  emblem: "/brand/logo-emblem.png",
+  /** 128px palette PNG (~15 KB) for places that bypass next/image. */
+  emblemSmall: "/brand/logo-emblem-128.png",
+  lockup: "/brand/logo-full.png",
+  lockupWidth: 830,
+  lockupHeight: 904,
+  tagline: "From Glory to Glory",
+} as const;
+
 export const contact = {
   email: "[church email to be confirmed]",
   phone: "[main phone number to be confirmed]",
@@ -53,26 +69,54 @@ export type SocialPlatform = (typeof socialLinks)[number]["platform"];
 
 export const founders = {
   basedIn: "Maryland, USA",
+  /** Joint portrait supplied by the media team (Nov 2026). */
+  photo: {
+    url: "/media/founders/founders-together.jpg",
+    alt: "The Founders of Harvest Outreach Ministries standing together",
+  },
+  /** Studio portrait of both Founders on a black backdrop (Nov 2026). */
+  portrait: {
+    url: "/media/founders/founders-portrait.jpg",
+    alt: "Portrait of the Apostle and Rev. Ethel Wesley, the Founders",
+    width: 1080,
+    height: 730,
+  },
   people: [
     {
       title: "Apostle",
       name: "[full name to be confirmed]",
       role: "Founder",
       bio: "[Short biography to be provided by the church media team.]",
-      imageUrl: null as string | null,
+      imageUrl: "/media/founders/apostle-preaching.jpg" as string | null,
+      imageAlt: "The Apostle preaching in ministerial robes",
+      /** Focal point for portrait crops of a landscape photo. */
+      imagePosition: "64% 30%",
     },
     {
       title: "Rev.",
+      // SRS spelling. Media-team filenames use "Westley" — awaiting confirmation.
       name: "Ethel Wesley",
       role: "Co-Founder",
       bio: "[Short biography to be provided by the church media team.]",
-      imageUrl: null as string | null,
+      imageUrl: "/media/founders/rev-ethel.jpg" as string | null,
+      imageAlt: "Rev. Ethel Wesley",
+      imagePosition: "50% 25%",
     },
   ],
 } as const;
 
 /** About Us copy — awaiting official text from church leadership (FR-28/29). */
 export const about = {
+  /**
+   * Media-team file "head-church.jpg". The building's sign reads "THE HAND OF
+   * GOD", which matches none of the SRS branch names — caption kept generic
+   * until the church confirms what this building is called.
+   */
+  headChurch: {
+    url: "/media/church/head-church.jpg",
+    alt: "The church building, a two-storey white hall with blue windows",
+    caption: "Our head church in Yaoundé",
+  },
   history: "[The history of Harvest Outreach Ministries — to be provided by church leadership.]",
   mission: "[Mission statement — to be provided by church leadership.]",
   vision: "[Vision statement — to be provided by church leadership.]",
@@ -95,6 +139,11 @@ export const ministries = [
 
 export const schoolOfMinistry = {
   headline: "School of Ministry is currently in session",
+  image: {
+    url: "/media/services/teaching-service.jpg",
+    alt: "A minister teaching from the pulpit beside the flag of Cameroon",
+    position: "38% 50%",
+  },
   tagline: "Join us as we grow in the Word",
   overview:
     "[Overview of the School of Ministry: who it is for, how long it runs and what students study — to be provided.]",

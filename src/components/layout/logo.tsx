@@ -1,11 +1,23 @@
+import Image from "next/image";
 import Link from "next/link";
+import { brand } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 /**
- * Interim wordmark until the official logo is supplied (CONTENT_REQUIREMENTS).
- * The monogram echoes the round-headed arch used across the site.
+ * Header/navigation logo: the official emblem (media team, November 2026)
+ * beside the typeset ministry name. The full lockup's lettering is illegible
+ * at nav size, so small placements use the emblem only — see BrandLockup.
  */
-export function Logo({ tone = "dark", className }: { tone?: "dark" | "light"; className?: string }) {
+export function Logo({
+  tone = "dark",
+  className,
+  priority = false,
+}: {
+  tone?: "dark" | "light";
+  className?: string;
+  /** Preload when the logo is above the fold on first paint (site header). */
+  priority?: boolean;
+}) {
   const light = tone === "light";
   return (
     <Link
@@ -13,30 +25,14 @@ export function Logo({ tone = "dark", className }: { tone?: "dark" | "light"; cl
       className={cn("group flex items-center gap-3 rounded-sm", className)}
       aria-label="Harvest Outreach Ministries International — home"
     >
-      <svg
-        viewBox="0 0 36 44"
-        aria-hidden
-        className={cn("h-10 w-auto shrink-0 transition-transform duration-500 group-hover:-translate-y-0.5")}
-      >
-        <path
-          d="M2 43V18a16 16 0 0 1 32 0v25"
-          fill="none"
-          stroke="#D4AF37"
-          strokeWidth="1.5"
-        />
-        <path d="M6 43V18.5a12 12 0 0 1 24 0V43" fill={light ? "rgba(255,255,255,.06)" : "#4B1D72"} />
-        <text
-          x="18"
-          y="35"
-          textAnchor="middle"
-          fontFamily="var(--font-cormorant), Georgia, serif"
-          fontSize="20"
-          fontWeight="600"
-          fill={light ? "#F7E7CE" : "#F7E7CE"}
-        >
-          H
-        </text>
-      </svg>
+      <Image
+        src={brand.emblem}
+        alt=""
+        width={48}
+        height={48}
+        preload={priority}
+        className="size-11 shrink-0 transition-transform duration-500 ease-(--ease-gentle) group-hover:scale-105 group-hover:-rotate-3 md:size-12"
+      />
       <span className="flex flex-col leading-none">
         <span
           className={cn(
@@ -56,5 +52,22 @@ export function Logo({ tone = "dark", className }: { tone?: "dark" | "light"; cl
         </span>
       </span>
     </Link>
+  );
+}
+
+/**
+ * The full official lockup (emblem + HARVEST + "From Glory to Glory").
+ * Designed for dark grounds; used where it can be shown at ≥ 120px wide.
+ */
+export function BrandLockup({ className, sizes = "180px" }: { className?: string; sizes?: string }) {
+  return (
+    <Image
+      src={brand.lockup}
+      alt="Harvest — From Glory to Glory"
+      width={brand.lockupWidth}
+      height={brand.lockupHeight}
+      sizes={sizes}
+      className={cn("h-auto", className)}
+    />
   );
 }

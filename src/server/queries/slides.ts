@@ -12,6 +12,7 @@ export type HeroSlide = {
   imageDesktopUrl: string;
   imageMobileUrl: string;
   imageAlt: string;
+  imagePosition: string | null;
   ctaLabel: string;
   ctaLink: string;
 };
@@ -55,6 +56,7 @@ export async function getActiveSlides(): Promise<HeroSlide[]> {
       imageDesktopUrl: true,
       imageMobileUrl: true,
       imageAlt: true,
+      imagePosition: true,
       ctaLabel: true,
       ctaLink: true,
     },
