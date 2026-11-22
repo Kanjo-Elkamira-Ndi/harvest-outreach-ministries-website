@@ -15,12 +15,12 @@
  */
 import "dotenv/config";
 import { hash } from "@node-rs/argon2";
-import { PrismaPg } from "@prisma/adapter-pg";
+import { PrismaNeon } from "@prisma/adapter-neon";
 import { PrismaClient } from "../src/generated/prisma/client";
 import { applyMedia } from "./media";
 
 const db = new PrismaClient({
-  adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL! }),
+  adapter: new PrismaNeon({ connectionString: process.env.DATABASE_URL!, connectionTimeoutMillis: 15_000 }),
 });
 
 const d = (iso: string) => new Date(`${iso}T00:00:00.000Z`);

@@ -95,11 +95,18 @@ export async function getPublishedEventSlugs(): Promise<string[]> {
   "use cache";
   cacheLife("hours");
   cacheTag(CacheTags.events);
-  const rows = await db.event.findMany({
-    where: { status: "PUBLISHED" },
-    select: { slug: true },
-  });
-  return rows.map((r) => r.slug);
+  try {
+    const rows = await db.event.findMany({
+      where: { status: "PUBLISHED" },
+      select: { slug: true },
+    });
+    return rows.map((r) => r.slug);
+  } catch {
+    // Neon can briefly drop a connection while waking. An empty list is safe
+    // here: unknown event pages are rendered on demand instead of failing the
+    // whole build, and the cache refreshes on the normal `hours` cadence.
+    return [];
+  }
 }
 
 /**

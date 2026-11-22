@@ -7,11 +7,11 @@
  * Idempotent; never overwrites images an administrator has changed.
  */
 import "dotenv/config";
-import { PrismaPg } from "@prisma/adapter-pg";
+import { PrismaNeon } from "@prisma/adapter-neon";
 import { PrismaClient } from "../src/generated/prisma/client";
 import { applyMedia } from "./media";
 
-const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL! }) });
+const db = new PrismaClient({ adapter: new PrismaNeon({ connectionString: process.env.DATABASE_URL!, connectionTimeoutMillis: 15_000 }) });
 
 applyMedia(db, console.log)
   .then(() => db.$disconnect())

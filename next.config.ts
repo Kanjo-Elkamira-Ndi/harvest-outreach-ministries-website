@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  serverExternalPackages: ["@prisma/adapter-neon", "@neondatabase/serverless"],
+  experimental: {
+    staticGenerationRetryCount: 3,
+    staticGenerationMaxConcurrency: 1,
+  },
   cacheComponents: true,
   partialPrefetching: true,
   images: {
