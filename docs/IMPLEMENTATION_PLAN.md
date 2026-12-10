@@ -38,10 +38,24 @@ authorization.
 - Registration: event dropdown (FR-18), Zod schema, Server Action,
   idempotency key, transactional reference number, confirmation view
   (FR-15 – FR-25, TC-04/05/06).
-- Contact form → `contact_messages` (FR-40 – FR-43, TC-07).
+- Contact form → `contact_messages` (FR-40 – FR-43, TC-07), with the content
+  guide's fields: optional phone, a reason (General Enquiry, Prayer Request,
+  Branch Information, Events, Charity, Testimony, Other) and a privacy
+  acknowledgement. Prayer requests are confidential and visible to ADMIN and
+  above only.
+- Testimony submission (guide §7.2): name or anonymous, private contact,
+  title, story, optional media link, and separate consents for contact,
+  publishing the story, the name and the image. Submissions go to an admin
+  review queue; nothing publishes automatically.
 - Harvest Tribe Global notify-me (FR-64).
 - Shared rate limiting plus a honeypot field on all public forms.
 - Optional: confirmation email (needs a provider — decision D3).
+
+## Content guide (December 2026) ✅
+
+The official copy was applied across all pages, with new Charity, Testimonies
+and Media pages, the headquarters, the Gathering 2.0 and the history timeline.
+See `REQUIREMENTS.md` → content guide changes.
 
 ## Phase 4: administration modules
 
@@ -55,7 +69,9 @@ mutation calls `updateTag` so the public site refreshes immediately.
 - Carousel slides (drag reorder, activate, schedule, link to event,
   desktop/mobile images) — FR-51.
 - Branches & services (incl. Harvest Tribe Global status switch) — FR-58, FR-65.
-- Contact messages (read/archive), launch sign-ups, administrator accounts.
+- Contact messages (read/archive), testimony review and publishing (with
+  consent records), charity updates, featured YouTube videos, administrator
+  accounts.
 - Image uploads — needs storage provider (decision D2).
 
 ## Phase 5: content, quality and hardening

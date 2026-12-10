@@ -43,3 +43,6 @@ next-env.d.ts
 
 # prisma generated client
 /src/generated/
+
+# document
+Harvest_Tribe_Global_Website_Content_Guide.docx

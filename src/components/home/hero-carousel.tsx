@@ -135,7 +135,7 @@ export function HeroCarousel({ slides, title }: { slides: HeroSlide[]; title: st
     <section
       ref={sectionRef}
       aria-roledescription="carousel"
-      aria-label="Featured at Harvest Outreach Ministries"
+      aria-label="Featured at Harvest Tribe Global"
       className="on-dark relative isolate h-[100svh] min-h-[620px] overflow-hidden bg-kingdom text-white md:min-h-[680px] lg:max-h-[1040px]"
       style={{ touchAction: "pan-y" }}
       onMouseEnter={() => setHovered(true)}

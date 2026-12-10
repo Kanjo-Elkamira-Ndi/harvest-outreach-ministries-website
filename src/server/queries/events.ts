@@ -9,6 +9,9 @@ const listSelect = {
   id: true,
   slug: true,
   title: true,
+  titleFr: true,
+  theme: true,
+  themeFr: true,
   summary: true,
   kind: true,
   startDate: true,
@@ -83,6 +86,7 @@ export async function getEventBySlug(slug: string) {
     select: {
       ...listSelect,
       description: true,
+      speakers: true,
       status: true,
     },
   });

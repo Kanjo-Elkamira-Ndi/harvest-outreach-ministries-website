@@ -19,6 +19,9 @@ const branchSelect = {
   description: true,
   imageUrl: true,
   expectedLaunch: true,
+  isHeadquarters: true,
+  tagline: true,
+  establishedYear: true,
   status: true,
   services: {
     orderBy: [{ displayOrder: "asc" }, { startTime: "asc" }],
@@ -35,19 +38,27 @@ const branchSelect = {
 
 export type BranchWithServices = Prisma.BranchGetPayload<{ select: typeof branchSelect }>;
 
-/** Active branches with their services, ordered for display (FR-55 – FR-58). */
+/**
+ * Active branches with their services, ordered for display (FR-55 – FR-58).
+ * The headquarters comes first (content guide §4), then branches by country.
+ */
 export async function getActiveBranches(): Promise<BranchWithServices[]> {
   "use cache";
   cacheLife("hours");
   cacheTag(CacheTags.branches);
   return db.branch.findMany({
     where: { status: "ACTIVE" },
-    orderBy: [{ countryCode: "asc" }, { displayOrder: "asc" }],
+    orderBy: [{ isHeadquarters: "desc" }, { countryCode: "asc" }, { displayOrder: "asc" }],
     select: branchSelect,
   });
 }
 
-/** Branch announced but not yet launched — Harvest Tribe Global (FR-63). */
+/** Branches that hold services (everything except the headquarters). */
+export function congregations(branches: BranchWithServices[]) {
+  return branches.filter((b) => !b.isHeadquarters);
+}
+
+/** A single branch by slug. */
 export async function getBranchBySlug(slug: string): Promise<BranchWithServices | null> {
   "use cache";
   cacheLife("hours");

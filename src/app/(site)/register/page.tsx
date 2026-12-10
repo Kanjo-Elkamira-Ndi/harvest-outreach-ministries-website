@@ -5,8 +5,8 @@ import { formatDateRange } from "@/lib/dates";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Register",
-  description: "Register for the Gathering of Kingdom Lions & Ministers Conference, All Night Services or the School of Ministry.",
+  title: "Register for an Event | Harvest Tribe Global",
+  description: "Register for The Gathering of Kingdom Lions 2.0 and other Harvest Tribe Global programmes.",
   path: "/register",
 });
 

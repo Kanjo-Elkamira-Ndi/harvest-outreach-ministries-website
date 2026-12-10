@@ -6,6 +6,16 @@ const nextConfig: NextConfig = {
     staticGenerationRetryCount: 3,
     staticGenerationMaxConcurrency: 1,
   },
+  /**
+   * Pages retired by the Harvest Tribe Global content guide (Dec 2026).
+   * Temporary (307) while the guide awaits final leadership approval.
+   */
+  async redirects() {
+    return [
+      { source: "/school-of-ministry", destination: "/ministries#school-of-ministry", permanent: false },
+      { source: "/harvest-tribe-global", destination: "/about", permanent: false },
+    ];
+  },
   cacheComponents: true,
   partialPrefetching: true,
   images: {

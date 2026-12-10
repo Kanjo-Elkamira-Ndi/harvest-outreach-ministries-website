@@ -24,7 +24,7 @@ export default function LoginPage({ searchParams }: PageProps<"/admin/login">) {
         <div className="mt-auto max-w-md">
           <p className="label-gold">Website administration</p>
           <p className="mt-4 font-display text-display-md leading-tight">
-            Manage events, registrations and the homepage of {site.localName}.
+            Manage events, registrations and the homepage of {site.name}.
           </p>
           <p className="mt-6 text-white/65">
             Access is limited to authorised church staff.

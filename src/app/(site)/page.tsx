@@ -1,35 +1,38 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/hero";
 import { AnnouncementBanner } from "@/components/home/announcement-banner";
-import { WelcomeSection } from "@/components/home/welcome-section";
+import { FoundersLetter } from "@/components/home/founders-letter";
+import { MandateSection } from "@/components/home/mandate-section";
 import { FeaturedConference } from "@/components/home/featured-conference";
 import { UpcomingEvents } from "@/components/home/upcoming-events";
-import { SchoolOfMinistryFeature } from "@/components/home/school-of-ministry-feature";
 import { BranchesSummary } from "@/components/home/branches-summary";
-import { HarvestTribeGlobalFeature } from "@/components/home/harvest-tribe-global-feature";
-import { ScriptureSection } from "@/components/home/scripture-section";
-import { ConnectSection } from "@/components/home/connect-section";
+import { OutreachSection } from "@/components/home/outreach-section";
+import { MediaFeature } from "@/components/home/media-feature";
+import { InvitationSection } from "@/components/home/invitation-section";
 import { JsonLd, organizationJsonLd } from "@/lib/seo";
+import { seo } from "@/content/site";
 
 export const metadata: Metadata = {
+  title: { absolute: seo.home.title },
+  description: seo.home.description,
   alternates: { canonical: "/" },
 };
 
-/** Homepage structure follows SRS §5.3 with the additions noted in docs/IMPLEMENTATION_PLAN.md. */
+/** Homepage, in the order of the content guide §1 (hero = SRS carousel). */
 export default async function HomePage() {
   return (
     <>
       <JsonLd data={await organizationJsonLd()} />
       <Hero />
       <AnnouncementBanner />
-      <WelcomeSection />
+      <FoundersLetter />
+      <MandateSection />
       <FeaturedConference />
       <UpcomingEvents />
-      <SchoolOfMinistryFeature />
       <BranchesSummary />
-      <HarvestTribeGlobalFeature />
-      <ScriptureSection />
-      <ConnectSection />
+      <OutreachSection />
+      <MediaFeature />
+      <InvitationSection />
     </>
   );
 }

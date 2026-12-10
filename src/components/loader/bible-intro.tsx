@@ -279,7 +279,7 @@ export function BibleIntro() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={brand.emblemSmall} alt="" width={56} height={56} className="size-14" />
               <p className="mt-4 max-w-[18rem] text-center font-display text-xl leading-tight font-medium text-champagne sm:text-2xl">
-                Harvest Outreach Ministries International
+                Harvest Tribe Global
               </p>
             </m.div>
           </m.div>

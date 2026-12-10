@@ -29,8 +29,8 @@ export async function FeaturedConference() {
 
   const facts = [
     { term: "Duration", detail: days > 1 ? `${days} days` : "One day" },
-    { term: "Every night", detail: "ALL NIGHT prayer services" },
-    { term: "Attendance", detail: "In person or online" },
+    ...(event.theme ? [{ term: "Theme", detail: event.theme }] : []),
+    { term: "For", detail: "Believers, ministers and Kingdom leaders" },
   ];
 
   return (
@@ -76,11 +76,27 @@ export async function FeaturedConference() {
             <h2 id="featured-title" className="font-display text-display-lg text-white">
               {event.title}
             </h2>
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/80 md:text-xl">{event.summary}</p>
+            {event.titleFr ? (
+              <p lang="fr" className="mt-3 font-display text-2xl text-champagne/80 italic">
+                {event.titleFr}
+              </p>
+            ) : null}
+            {event.theme ? (
+              <p className="mt-7 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span className="text-sm font-semibold text-gold">Theme</span>
+                <span className="font-display text-3xl text-white">{event.theme}</span>
+                {event.themeFr ? (
+                  <span lang="fr" className="font-display text-xl text-white/60 italic">
+                    {event.themeFr}
+                  </span>
+                ) : null}
+              </p>
+            ) : null}
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/80">{event.summary}</p>
             {event.programs.length > 0 ? (
-              <p className="mt-6 max-w-xl leading-relaxed text-white/65">
-                The conference brings together {joinNames(event.programs.map((p) => p.title))}. Register for each
-                programme you plan to attend.
+              <p className="mt-5 max-w-xl leading-relaxed text-white/65">
+                Programmes include {joinNames(event.programs.map((p) => p.title))}. Register for each one you
+                plan to attend.
               </p>
             ) : null}
           </Reveal>
@@ -90,7 +106,7 @@ export async function FeaturedConference() {
               <Link href="/register">Register now</Link>
             </Button>
             <Button asChild variant="light" size="lg">
-              <Link href={`/events/${event.slug}`}>Conference details</Link>
+              <Link href={`/events/${event.slug}`}>Event details</Link>
             </Button>
           </Reveal>
         </div>

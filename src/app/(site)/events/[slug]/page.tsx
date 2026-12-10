@@ -68,7 +68,7 @@ async function EventDetail({ params }: { params: PageProps<"/events/[slug]">["pa
           endDate: event.endDate ? toISODate(event.endDate) : undefined,
           eventAttendanceMode: "https://schema.org/MixedEventAttendanceMode",
           eventStatus: "https://schema.org/EventScheduled",
-          location: { "@type": "Place", name: event.venue ?? site.localName, address: `${site.city}, ${site.country}` },
+          location: { "@type": "Place", name: event.venue ?? site.name, address: `${site.city}, ${site.country}` },
           organizer: { "@type": "Organization", name: site.name, url: site.url },
         }}
       />
@@ -83,6 +83,22 @@ async function EventDetail({ params }: { params: PageProps<"/events/[slug]">["pa
             <span className="link-underline">{event.parent ? event.parent.title : "All events"}</span>
           </Link>
           <h1 className="mt-6 max-w-4xl font-display text-display-lg">{event.title}</h1>
+          {event.titleFr ? (
+            <p lang="fr" className="mt-3 font-display text-2xl text-champagne/75 italic">
+              {event.titleFr}
+            </p>
+          ) : null}
+          {event.theme ? (
+            <p className="mt-6 font-display text-3xl text-champagne">
+              <span className="mr-3 font-sans text-sm font-semibold text-gold">Theme</span>
+              {event.theme}
+              {event.themeFr ? (
+                <span lang="fr" className="ml-3 text-xl text-white/55 italic">
+                  {event.themeFr}
+                </span>
+              ) : null}
+            </p>
+          ) : null}
           <p className="mt-6 max-w-2xl text-lg text-white/80 md:text-xl">{event.summary}</p>
           <dl className="mt-10 grid max-w-3xl gap-6 border-t border-white/15 pt-6 sm:grid-cols-3">
             <div className="flex gap-3">
@@ -102,21 +118,34 @@ async function EventDetail({ params }: { params: PageProps<"/events/[slug]">["pa
               </div>
             ) : null}
           </dl>
-          {canRegister ? (
-            <div className="mt-10">
+          <div className="mt-10 flex flex-wrap gap-3">
+            {canRegister ? (
               <Button asChild variant="gold" size="lg"><Link href={`/register?event=${event.slug}`}>Book a seat</Link></Button>
-            </div>
-          ) : null}
+            ) : null}
+            <Button asChild variant="light" size="lg"><Link href="/contact">Contact the organisers</Link></Button>
+          </div>
           {ended ? <p className="mt-10 text-white/70">This event has ended.</p> : null}
         </div>
       </header>
 
       <section className="bg-white py-16 md:py-24">
         <div className="container-site grid gap-14 lg:grid-cols-12">
-          <div className="prose-ministry lg:col-span-7">
-            {event.description.split(/\n{2,}/).map((para, i) => (
-              <Pending key={i} as="p" value={para} className="block" />
-            ))}
+          <div className="lg:col-span-7">
+            <div className="prose-ministry">
+              {event.description.split(/\n{2,}/).map((para, i) => (
+                <Pending key={i} as="p" value={para} className="block" />
+              ))}
+            </div>
+            {event.speakers ? (
+              <div className="mt-10 border-t border-hairline pt-6">
+                <h2 className="text-sm font-semibold text-gold-deep">Speakers</h2>
+                <div className="mt-2 space-y-1 text-lg text-charcoal">
+                  {event.speakers.split("\n").map((line) => (
+                    <Pending key={line} as="p" value={line} className="block" />
+                  ))}
+                </div>
+              </div>
+            ) : null}
           </div>
           {event.programs.length > 0 ? (
             <aside className="lg:col-span-4 lg:col-start-9" aria-labelledby="programmes">

@@ -22,7 +22,7 @@ const sans = Instrument_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — ${site.city}, ${site.country}`,
+    default: `${site.name} | Raising People, Transforming Lives`,
     template: `%s | ${site.name}`,
   },
   description: site.description,

@@ -1,4 +1,5 @@
 import { getUpcomingProgrammes } from "@/server/queries/events";
+import { home } from "@/content/site";
 import { EventRow } from "@/components/shared/event-row";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Reveal } from "@/components/motion/reveal";
@@ -11,9 +12,9 @@ export async function UpcomingEvents() {
       <div className="container-site">
         <SectionHeading
           id="events-title"
-          title="Upcoming events"
-          intro="Book your seat online and receive a registration reference straight away."
-          action={{ href: "/events", label: "All events" }}
+          title={home.events.heading}
+          intro={home.events.body}
+          action={{ href: "/events", label: home.events.cta }}
         />
         <div className="mt-12 border-b border-hairline">
           {events.length === 0 ? (

@@ -1,5 +1,53 @@
 # Content requirements (for the church media team)
 
+## Content guide received — 02 December 2026
+
+"Harvest Tribe Global — Official Website Content Guide" v1.0 is now on the site
+verbatim (headings in sentence case): every page, the Founders' letter,
+mandate, history, mission, vision, values, ministries, branches, events,
+charity, testimonies, media, contact, footer and SEO titles. It resolves the
+earlier questions about the ministry name, the Founders' names and spelling
+(Apostle **Wesley** Munyah and Pastor Ethel **Wesley**), the "Hand of God"
+building (the Damas branch) and House of Transformation's location.
+
+### Still needed (from the guide's own checklist, §12)
+
+- [ ] **History, 14 February 2007:** who "me" refers to, and "Brother" or
+      "Pastor" Ernest. The paragraph is published as supplied, with a visible
+      confirmation note.
+- [ ] **Biographies and photos:** full approved bios for Apostle Wesley
+      Munyah, Pastor Ethel Wesley and Pastor Dr. Carine, plus a portrait of
+      Pastor Dr. Carine.
+- [ ] **Leadership approval** of the mission, vision and values (published as
+      supplied).
+- [ ] **Ministry departments:** official names and which are active. The page
+      notes they await confirmation.
+- [ ] **Branch schedules:** confirm all three are current.
+- [ ] **USA headquarters:** public address, official email and telephone.
+- [ ] **Map links:** verified links (or exact addresses) for each branch.
+      Search links are used until then.
+- [ ] **YouTube channel URL:** every "Watch on YouTube" button stays hidden,
+      with a visible note, until it is set in `src/content/site.ts` →
+      `youtube.url`.
+- [ ] **Social accounts:** reconfirm the Instagram and Facebook URLs. The
+      Instagram handle still reads "harvestoutreachministriesintl".
+- [ ] **Gathering 2.0 details:** venue, daily times, approved speakers,
+      registration details, and whether "Ministers Conference", "The Gathering
+      of Kingdom Lions" and "All Night Services" remain the registration options
+      (SRS FR-18).
+- [ ] **Charity:** real activity reports, photographs and beneficiary consent.
+- [ ] **Testimonies:** real testimonies with documented permission. Never
+      sample ones.
+- [ ] **School of Ministry:** dates, venues and topics when the next sessions
+      are scheduled. They will be published as an event.
+- [ ] **Photography:** for each branch (only Hand of God has one), and for
+      charity and outreach.
+- [ ] **Logo:** confirm whether the emblem with "TV" is the ministry's
+      official logo for Harvest Tribe Global.
+
+The sections below predate the guide and are kept for the record; items the
+guide answered are superseded.
+
 ## Received — November 2026 (first photo batch)
 
 Ten photographs, now in `public/media/` (one held back in `media-inbox/`):

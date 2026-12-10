@@ -77,6 +77,13 @@ model Event {
   id               String      @id @default(uuid()) @db.Uuid
   slug             String      @unique @db.VarChar(140)
   title            String      @db.VarChar(200)
+  /// French title, shown beneath the English one (bilingual Cameroon audience).
+  titleFr          String?     @map("title_fr") @db.VarChar(200)
+  /// Event theme, e.g. "The New Priesthood" (content guide §5.4).
+  theme            String?     @db.VarChar(200)
+  themeFr          String?     @map("theme_fr") @db.VarChar(200)
+  /// Approved speaker names and roles, one per line.
+  speakers         String?     @db.Text
   summary          String      @db.VarChar(320)
   description      String      @db.Text
   kind             EventKind   @default(OTHER)
@@ -234,6 +241,11 @@ model Branch {
   imageUrl       String?      @map("image_url") @db.VarChar(500)
   /// Shown while status = COMING_SOON, e.g. "2027".
   expectedLaunch String?      @map("expected_launch") @db.VarChar(80)
+  /// The ministry headquarters (USA) — listed first, has no service schedule.
+  isHeadquarters Boolean      @default(false) @map("is_headquarters")
+  /// Short line under the branch name, e.g. "A place of God's presence and glory".
+  tagline        String?      @db.VarChar(160)
+  establishedYear Int?        @map("established_year")
   status         BranchStatus @default(ACTIVE)
   displayOrder   Int          @default(0) @map("display_order")
   createdAt      DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)

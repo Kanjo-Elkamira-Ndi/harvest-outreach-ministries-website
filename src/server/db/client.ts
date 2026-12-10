@@ -1,9 +1,10 @@
 import "server-only";
-import { PrismaNeon } from "@prisma/adapter-neon";
 import { PrismaClient } from "@/generated/prisma/client";
+import { createDriverAdapter } from "./adapter";
 
 /**
- * Single Prisma client for the server, backed by Neon's pooled connection.
+ * Single Prisma client for the server. The driver follows DATABASE_URL
+ * (Neon in production, node-postgres locally) — see ./adapter.ts.
  *
  * Neon's compute can briefly drop WebSockets while it wakes or scales, so
  * transient failures are retried once at the query layer. The `globalThis`
@@ -33,7 +34,7 @@ function createClient() {
   if (!connectionString) {
     throw new Error("DATABASE_URL is not set. Copy .env.example to .env.");
   }
-  const adapter = new PrismaNeon({ connectionString, connectionTimeoutMillis: 15_000 });
+  const adapter = createDriverAdapter(connectionString);
   const client = new PrismaClient({
     adapter,
     log: process.env.NODE_ENV === "development" ? ["warn", "error"] : ["error"],

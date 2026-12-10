@@ -6,45 +6,43 @@ export type NavItem = {
   children?: readonly NavItem[];
 };
 
+/**
+ * Primary navigation. The content guide (§10) lists nine destinations; to keep
+ * the header to one calm row, About Us / Ministries / Testimonies share a
+ * dropdown. The footer lists all nine.
+ */
 export const mainNav: readonly NavItem[] = [
   { label: "Home", href: "/" },
-  { label: "About Us", href: "/about" },
-  { label: "Ministries", href: "/ministries" },
   {
-    label: "Our Branches",
-    href: "/branches",
+    label: "About",
+    href: "/about",
     children: [
-      {
-        label: "Branches in Cameroon",
-        href: "/branches",
-        description: "Locations, mid-week and Sunday service times",
-      },
-      {
-        label: "Harvest Tribe Global",
-        href: "/harvest-tribe-global",
-        description: "Our upcoming branch in the USA",
-      },
+      { label: "About Us", href: "/about", description: "Our story, mandate, leadership and values" },
+      { label: "Ministries", href: "/ministries", description: "Find your place and serve with purpose" },
+      { label: "Testimonies", href: "/testimonies", description: "Stories of God's faithfulness" },
     ],
   },
+  { label: "Our Branches", href: "/branches" },
   { label: "Events", href: "/events" },
-  { label: "School of Ministry", href: "/school-of-ministry" },
+  { label: "Charity", href: "/charity" },
+  { label: "Media", href: "/media" },
   { label: "Contact Us", href: "/contact" },
 ] as const;
 
 /** The visually prominent registration link (SRS §5.2). */
 export const registerNav: NavItem = { label: "Register", href: "/register" };
 
+/** Guide §10 — footer "Explore" list, in the guide's order. */
 export const footerNav = {
   explore: [
+    { label: "Home", href: "/" },
     { label: "About Us", href: "/about" },
     { label: "Ministries", href: "/ministries" },
-    { label: "School of Ministry", href: "/school-of-ministry" },
-    { label: "Events", href: "/events" },
-  ],
-  visit: [
     { label: "Our Branches", href: "/branches" },
-    { label: "Harvest Tribe Global", href: "/harvest-tribe-global" },
-    { label: "Register for an event", href: "/register" },
+    { label: "Events", href: "/events" },
+    { label: "Charity", href: "/charity" },
+    { label: "Testimonies", href: "/testimonies" },
+    { label: "Media", href: "/media" },
     { label: "Contact Us", href: "/contact" },
   ],
 } as const;

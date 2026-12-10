@@ -15,12 +15,13 @@
  */
 import "dotenv/config";
 import { hash } from "@node-rs/argon2";
-import { PrismaNeon } from "@prisma/adapter-neon";
 import { PrismaClient } from "../src/generated/prisma/client";
+import { createDriverAdapter } from "../src/server/db/adapter";
 import { applyMedia } from "./media";
+import { applyContentGuide } from "./content";
 
 const db = new PrismaClient({
-  adapter: new PrismaNeon({ connectionString: process.env.DATABASE_URL!, connectionTimeoutMillis: 15_000 }),
+  adapter: createDriverAdapter(process.env.DATABASE_URL!),
 });
 
 const d = (iso: string) => new Date(`${iso}T00:00:00.000Z`);
@@ -322,6 +323,9 @@ async function main() {
   // Official photography supplied by the media team (prisma/media.ts).
   await applyMedia(db);
   console.log("• Official photography applied");
+  // Official copy from the Harvest Tribe Global content guide (prisma/content.ts).
+  await applyContentGuide(db);
+  console.log("• Content guide (Dec 2026) applied");
 }
 
 main()

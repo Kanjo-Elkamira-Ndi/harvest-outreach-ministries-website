@@ -1,5 +1,22 @@
 # Requirements analysis
 
+> **Content guide (Dec 2026) supersedes parts of the SRS.** On 02 December 2026
+> the ministry supplied "Harvest Tribe Global — Official Website Content Guide"
+> v1.0 (repo root, git-ignored). Where it differs from SRS v1.1, the guide wins:
+>
+> | SRS v1.1 | Content guide v1.0 (implemented) |
+> |---|---|
+> | FR-01 official name "Harvest Outreach Ministries Yaoundé" | **Harvest Tribe Global**, headquartered in the USA |
+> | FR-63 – FR-65 Harvest Tribe Global = "coming soon" USA branch | It *is* the ministry. "Coming soon" must not be used. The USA branch record became the headquarters. `/harvest-tribe-global` redirects to `/about`. |
+> | FR-33 – FR-35 School of Ministry page; FR-04 "in session" banner | No standalone page. Sessions are announced through Events when dated. `/school-of-ministry` redirects to `/ministries#school-of-ministry`. The undated record is unpublished, and the banner now announces the Gathering 2.0. |
+> | FR-61 "Apostle (name TBC)" and "Rev. Ethel Wesley" | **Apostle Wesley Munyah** (Founder), **Pastor Ethel Wesley** (ministry leadership and support), plus **Pastor Dr. Carine** (Lead Pastor) |
+> | FR-10 "Gathering of Kingdom Lions & Ministers Conference" | **The Gathering of Kingdom Lions 2.0**, theme "The New Priesthood" (FR, EN), 22–31 Dec 2026 |
+> | §3.8.1 "Land of Grace and Mercy (Essono City, Damas)", HoT location TBC | **Hand of God – Land of Grace and Mercy, Damas** (est. 2020). **House of Transformation, Mendong** (est. 2026), Derrière le Camp Mendong, Carrefour du Chef |
+> | §5.2 navigation | Adds **Charity**, **Testimonies** and **Media (YouTube)** pages. Header groups About Us / Ministries / Testimonies. |
+>
+> Service times, registration (FR-15 – FR-26), the carousel (FR-44 – FR-54) and
+> all non-functional requirements are unchanged.
+
 Source of truth: `docs/NEW HOMI SRS.docx` (SRS v1.1, November 2026). This file
 turns it into a checklist and records every ambiguity. Status key:
 ✅ done · 🟡 partial / shell · ⬜ not started.

@@ -30,7 +30,7 @@ export default async function OpengraphImage() {
         <img src={emblemSrc} width={360} height={360} alt="" />
         <div style={{ display: "flex", flexDirection: "column", maxWidth: 620 }}>
           <div style={{ fontSize: 66, lineHeight: 1.05, fontFamily: "serif" }}>{site.name}</div>
-          <div style={{ marginTop: 28, fontSize: 30, color: "#D4AF37" }}>{`${site.city}, ${site.country}`}</div>
+          <div style={{ marginTop: 28, fontSize: 30, color: "#D4AF37" }}>{site.tagline}</div>
         </div>
       </div>
     ),

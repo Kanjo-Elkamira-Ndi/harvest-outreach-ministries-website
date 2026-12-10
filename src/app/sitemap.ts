@@ -6,11 +6,12 @@ const STATIC_ROUTES = [
   "",
   "/about",
   "/ministries",
-  "/school-of-ministry",
   "/branches",
   "/events",
+  "/charity",
+  "/testimonies",
+  "/media",
   "/register",
-  "/harvest-tribe-global",
   "/contact",
 ];
 

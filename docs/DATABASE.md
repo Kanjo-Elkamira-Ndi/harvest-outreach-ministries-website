@@ -73,6 +73,13 @@ Neon/Supabase: set `DATABASE_URL` to the pooled URL and `DIRECT_URL` to the
 direct URL, then run `npm run db:deploy`. Backups (NFR-30) come from the
 provider's point-in-time recovery.
 
+## Content-guide fields (migration `content_guide_fields`)
+
+- `events.title_fr`, `theme`, `theme_fr`, `speakers`: the guide's event
+  template (§5.4) and bilingual titles.
+- `branches.is_headquarters`, `tagline`, `established_year`: the USA
+  headquarters, branch taglines and the dated history.
+
 ## Content updates without the admin
 
 Until the admin modules ship (Phase 4), official content arrives as small,
@@ -80,6 +87,16 @@ idempotent data scripts. `prisma/media.ts` maps the media team's photographs to
 events and slides; `applyMedia()` runs at the end of the seed and from
 `npx tsx prisma/media-2026-11.ts` for existing databases. It only replaces
 images still pointing at `/placeholders/`, so admin edits are never overwritten.
+
+`prisma/content.ts` (`applyContentGuide()`) holds the December 2026 content
+guide: branches, the Gathering 2.0, the banner and slides. It runs last in the
+seed, and from `npx tsx prisma/content-2026-12.ts` for existing databases.
+Unlike the media script it **overwrites** those rows, because it is official
+copy. Stop running it once administrators edit that content in the admin.
+
+The Prisma driver follows `DATABASE_URL` (`src/server/db/adapter.ts`): a
+`*.neon.tech` host uses the Neon serverless driver, and anything else uses
+node-postgres. So the local Docker database works without touching Neon.
 
 ## Seed data
 

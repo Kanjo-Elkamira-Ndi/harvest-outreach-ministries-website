@@ -23,7 +23,7 @@ export function Logo({
     <Link
       href="/"
       className={cn("group flex items-center gap-3 rounded-sm", className)}
-      aria-label="Harvest Outreach Ministries International — home"
+      aria-label="Harvest Tribe Global — home"
     >
       <Image
         src={brand.emblem}
@@ -40,15 +40,15 @@ export function Logo({
             light ? "text-white" : "text-kingdom",
           )}
         >
-          Harvest Outreach
+          Harvest Tribe
         </span>
         <span
           className={cn(
-            "mt-1 text-[0.6875rem] font-medium tracking-[0.08em] transition-colors",
+            "mt-1 text-[0.75rem] font-semibold tracking-[0.28em] transition-colors",
             light ? "text-champagne/80" : "text-stone",
           )}
         >
-          Ministries International
+          Global
         </span>
       </span>
     </Link>
