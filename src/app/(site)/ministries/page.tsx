@@ -14,7 +14,16 @@ export default function MinistriesPage() {
   const som = ministriesPage.schoolOfMinistry;
   return (
     <>
-      <PageHero title={ministriesPage.heading} crumbs={[{ label: "Ministries" }]} intro={ministriesPage.intro} />
+      <PageHero
+        title={ministriesPage.heading}
+        crumbs={[{ label: "Ministries" }]}
+        intro={ministriesPage.intro}
+        image={{
+          src: ministriesPage.schoolOfMinistry.image.url,
+          alt: ministriesPage.schoolOfMinistry.image.alt,
+          position: ministriesPage.schoolOfMinistry.image.position,
+        }}
+      />
 
       <section aria-labelledby="areas" className="bg-white py-20 md:py-28">
         <div className="container-site">

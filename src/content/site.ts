@@ -135,19 +135,19 @@ export const youtube = {
 export const leadership = {
   founder: {
     title: "Apostle",
-    name: "Wesley Munyah",
+    name: "Westley Munyah",
     role: "Founder",
-    bio: "Apostle Wesley Munyah is the Founder of Harvest Tribe Global. The ministry's vision and work are grounded in a commitment to the Gospel of Jesus Christ, the teaching of God's Word and the raising and equipping of believers for Kingdom service.",
+    bio: "Apostle Westley Munyah is the Founder of Harvest Tribe Global. The ministry's vision and work are grounded in a commitment to the Gospel of Jesus Christ, the teaching of God's Word and the raising and equipping of believers for Kingdom service.",
     bioPending: "[Leadership-approved biography and ministry background to be added.]",
     imageUrl: "/media/founders/apostle-preaching.jpg" as string | null,
-    imageAlt: "Apostle Wesley Munyah preaching in ministerial robes",
+    imageAlt: "Apostle Westley Munyah preaching in ministerial robes",
     imagePosition: "64% 30%",
   },
   ethel: {
     title: "Pastor",
     name: "Ethel Wesley",
     role: "Ministry leadership and support",
-    bio: "Pastor Ethel Wesley, wife of Apostle Wesley Munyah, supports the vision and work of the ministry. She is part of the leadership and service that continues to strengthen the ministry and its assignment.",
+    bio: "Pastor Ethel Wesley, wife of Apostle Westley Munyah, supports the vision and work of the ministry. She is part of the leadership and service that continues to strengthen the ministry and its assignment.",
     bioPending: "[Leadership-approved biography to be added.]",
     imageUrl: "/media/founders/rev-ethel.jpg" as string | null,
     imageAlt: "Pastor Ethel Wesley",
@@ -158,26 +158,26 @@ export const leadership = {
     name: "Carine",
     role: "Lead Pastor",
     bio: "Pastor Dr. Carine serves as Lead Pastor, providing spiritual leadership and working with the wider pastoral team to nurture believers, strengthen the church family and support the ministry's vision across its branches.",
-    bioPending: "[Approved biography, ministry responsibilities and photograph to be added.]",
-    imageUrl: null as string | null,
+    bioPending: "[Approved biography and ministry responsibilities to be added.]",
+    imageUrl: "/media/founders/pastor-carine.jpg" as string | null,
     imageAlt: "Pastor Dr. Carine",
-    imagePosition: "50% 30%",
+    imagePosition: "50% 25%",
   },
   team: {
     heading: "Our pastors, ministers and elders",
     body: "Harvest Tribe Global is supported by pastors, ministers and elders who faithfully serve in different areas of the ministry. Together, they contribute through teaching, pastoral care, prayer, leadership, discipleship, administration and service. We honour their commitment and recognise that the work of ministry is a shared assignment.",
   },
-  /** Studio portrait of Apostle Wesley Munyah and Pastor Ethel Wesley. */
+  /** Studio portrait of Apostle Westley Munyah and Pastor Ethel Wesley. */
   portrait: {
     url: "/media/founders/founders-portrait.jpg",
-    alt: "Apostle Wesley Munyah and Pastor Ethel Wesley",
+    alt: "Apostle Westley Munyah and Pastor Ethel Wesley",
     width: 1080,
     height: 730,
   },
   /** Joint full-length photograph. */
   together: {
     url: "/media/founders/founders-together.jpg",
-    alt: "Apostle Wesley Munyah and Pastor Ethel Wesley standing together",
+    alt: "Apostle Westley Munyah and Pastor Ethel Wesley standing together",
   },
 } as const;
 
@@ -206,7 +206,7 @@ export const home = {
     ],
     closing: "With love and prayers,",
     signatures: [
-      { name: "Apostle Wesley Munyah", role: "Founder" },
+      { name: "Apostle Westley Munyah", role: "Founder" },
       { name: "Pastor Ethel Wesley", role: "Supporting the vision and work of the ministry" },
     ],
   },

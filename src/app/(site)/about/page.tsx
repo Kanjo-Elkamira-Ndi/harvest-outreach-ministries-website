@@ -13,7 +13,12 @@ export const metadata = pageMetadata({ ...seo.about, path: "/about" });
 export default function AboutPage() {
   return (
     <>
-      <PageHero title={about.heading} crumbs={[{ label: "About us" }]} intro={about.intro[0]} />
+      <PageHero
+        title={about.heading}
+        crumbs={[{ label: "About us" }]}
+        intro={about.intro[0]}
+        image={{ src: leadership.together.url, alt: leadership.together.alt, position: "50% 22%" }}
+      />
 
       {/* §2.1 introduction + global identity */}
       <section aria-label="Introduction" className="bg-white py-20 md:py-24">

@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { MapPin, Navigation } from "lucide-react";
 import { congregations, getActiveBranches, type BranchWithServices } from "@/server/queries/branches";
-import { branchesPage, contact, seo } from "@/content/site";
+import { about, branchesPage, contact, seo } from "@/content/site";
 import { PageHero } from "@/components/shared/page-hero";
 import { Pending } from "@/components/shared/pending";
 import { MediaImage } from "@/components/shared/media-image";
 import { Button } from "@/components/ui/button";
-import { Reveal } from "@/components/motion/reveal";
+import { ImageReveal, Reveal } from "@/components/motion/reveal";
 import { formatServiceRange, timeZoneLabel, weekdayLabel } from "@/lib/dates";
 import { pageMetadata } from "@/lib/seo";
 
@@ -20,7 +20,12 @@ export default async function BranchesPage() {
 
   return (
     <>
-      <PageHero title={branchesPage.heading} crumbs={[{ label: "Our branches" }]} intro={branchesPage.intro} />
+      <PageHero
+        title={branchesPage.heading}
+        crumbs={[{ label: "Our branches" }]}
+        intro={branchesPage.intro}
+        image={{ src: about.branchPhoto.url, alt: about.branchPhoto.alt, position: "50% 55%" }}
+      />
 
       {headquarters ? (
         <section id="headquarters" aria-labelledby="hq" className="on-dark scroll-mt-24 bg-kingdom-900 text-white">
@@ -62,6 +67,44 @@ export default async function BranchesPage() {
             Our branches in Yaoundé, Cameroon
           </h2>
           <p className="mt-3 text-stone">All service times are Cameroon local time ({timeZoneLabel("Africa/Douala")}).</p>
+
+          <figure className="mt-10">
+            <div className="grid gap-4 sm:grid-cols-3">
+              {[
+                {
+                  src: "/media/church/hand-of-god-damas.jpg",
+                  alt: "The Hand of God – Land of Grace and Mercy branch building in Damas",
+                  position: "50% 55%",
+                },
+                {
+                  src: "/media/services/candlelight-worship.jpg",
+                  alt: "A congregation worshipping with raised candles",
+                  position: "50% 45%",
+                },
+                {
+                  src: "/media/services/teaching-service.jpg",
+                  alt: "A minister teaching from the pulpit beside the flag of Cameroon",
+                  position: "38% 50%",
+                },
+              ].map((img) => (
+                <ImageReveal key={img.src} className="relative aspect-[4/3] rounded-frame shadow-soft">
+                  <div className="relative h-full w-full">
+                    <MediaImage
+                      src={img.src}
+                      alt={img.alt}
+                      fill
+                      sizes="(min-width: 640px) 30vw, 100vw"
+                      style={{ objectPosition: img.position }}
+                    />
+                  </div>
+                </ImageReveal>
+              ))}
+            </div>
+            <figcaption className="mt-3 text-sm text-stone">
+              Worship, teaching and fellowship across our branches.
+            </figcaption>
+          </figure>
+
           <div className="mt-12 space-y-16 md:space-y-20">
             {local.map((b, i) => (
               <BranchFeature key={b.id} branch={b} flip={i % 2 === 1} />

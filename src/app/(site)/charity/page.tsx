@@ -3,8 +3,9 @@ import { HeartHandshake } from "lucide-react";
 import { charityPage, seo } from "@/content/site";
 import { PageHero } from "@/components/shared/page-hero";
 import { Button } from "@/components/ui/button";
+import { MediaImage } from "@/components/shared/media-image";
 import { YouTubeLink } from "@/components/shared/youtube-link";
-import { Reveal } from "@/components/motion/reveal";
+import { ImageReveal, Reveal } from "@/components/motion/reveal";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({ ...seo.charity, path: "/charity" });
@@ -23,6 +24,11 @@ export default function CharityPage() {
         title={charityPage.heading}
         crumbs={[{ label: "Charity" }]}
         intro={charityPage.intro[0]}
+        image={{
+          src: "/media/services/candlelight-service-1.jpg",
+          alt: "A congregation holding candles during an evening service",
+          position: "50% 50%",
+        }}
       />
 
       <section aria-labelledby="heart" className="bg-white py-20 md:py-28">
@@ -31,6 +37,22 @@ export default function CharityPage() {
             <p className="font-display text-[1.625rem] leading-snug text-kingdom md:text-[1.875rem]">
               {charityPage.intro[1]}
             </p>
+            <figure className="mt-10">
+              <ImageReveal from="left" className="relative aspect-[4/3] rounded-frame shadow-soft">
+                <div className="relative h-full w-full">
+                  <MediaImage
+                    src="/media/services/candlelight-service-2.jpg"
+                    alt="A congregation gathered for an evening service"
+                    fill
+                    sizes="(min-width: 1024px) 45vw, 100vw"
+                    style={{ objectPosition: "50% 55%" }}
+                  />
+                </div>
+              </ImageReveal>
+              <figcaption className="mt-3 text-sm text-stone">
+                Gathered in worship, sent to serve our neighbours.
+              </figcaption>
+            </figure>
           </Reveal>
           <Reveal className="lg:col-span-5 lg:col-start-8" delay={0.1}>
             <h2 id="heart" className="font-display text-display-sm text-kingdom">

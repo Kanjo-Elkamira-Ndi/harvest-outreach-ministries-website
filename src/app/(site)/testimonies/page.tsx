@@ -1,7 +1,8 @@
 import { Quote } from "lucide-react";
 import { seo, testimoniesPage } from "@/content/site";
 import { PageHero, PhaseNotice } from "@/components/shared/page-hero";
-import { Reveal } from "@/components/motion/reveal";
+import { MediaImage } from "@/components/shared/media-image";
+import { ImageReveal, Reveal } from "@/components/motion/reveal";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({ ...seo.testimonies, path: "/testimonies" });
@@ -13,7 +14,16 @@ export const metadata = pageMetadata({ ...seo.testimonies, path: "/testimonies" 
 export default function TestimoniesPage() {
   return (
     <>
-      <PageHero title={testimoniesPage.heading} crumbs={[{ label: "Testimonies" }]} intro={testimoniesPage.intro[0]} />
+      <PageHero
+        title={testimoniesPage.heading}
+        crumbs={[{ label: "Testimonies" }]}
+        intro={testimoniesPage.intro[0]}
+        image={{
+          src: "/media/services/candlelight-service-2.jpg",
+          alt: "A congregation gathered for an evening service",
+          position: "50% 55%",
+        }}
+      />
 
       <section aria-labelledby="community" className="bg-white py-20 md:py-28">
         <div className="container-site">
@@ -28,6 +38,22 @@ export default function TestimoniesPage() {
                 {testimoniesPage.community.heading}
               </h2>
               <p className="mt-4 leading-relaxed text-charcoal/85">{testimoniesPage.community.body}</p>
+              <figure className="mt-8">
+                <ImageReveal from="left" className="relative aspect-[4/3] rounded-frame shadow-soft">
+                  <div className="relative h-full w-full">
+                    <MediaImage
+                      src="/media/services/candlelight-worship.jpg"
+                      alt="A congregation worshipping with raised candles"
+                      fill
+                      sizes="(min-width: 1024px) 38vw, 100vw"
+                      style={{ objectPosition: "50% 45%" }}
+                    />
+                  </div>
+                </ImageReveal>
+                <figcaption className="mt-3 text-sm text-stone">
+                  A family of faith, sharing what God has done.
+                </figcaption>
+              </figure>
             </div>
             <div className="grid place-items-center rounded-lg border border-dashed border-kingdom/20 bg-champagne-50 px-6 py-16 text-center lg:col-span-6 lg:col-start-7">
               <Quote className="size-8 text-gold-deep" aria-hidden />

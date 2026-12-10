@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { home, mediaPage } from "@/content/site";
-import { Reveal } from "@/components/motion/reveal";
+import { MediaImage } from "@/components/shared/media-image";
+import { ImageReveal, Reveal } from "@/components/motion/reveal";
 import { YouTubeLink } from "@/components/shared/youtube-link";
 
 /** Content guide §1.9 — YouTube feature. */
@@ -8,8 +9,8 @@ export function MediaFeature() {
   return (
     <section aria-labelledby="media-title" className="on-dark relative isolate overflow-hidden bg-royal text-white">
       <PlayMark className="absolute top-1/2 -right-24 -z-10 size-[30rem] -translate-y-1/2 opacity-25 md:right-[6%] md:opacity-40" />
-      <div className="container-site py-20 md:py-28">
-        <Reveal className="max-w-2xl">
+      <div className="container-site grid items-center gap-12 py-20 md:py-28 lg:grid-cols-12 lg:gap-16">
+        <Reveal className="lg:col-span-6">
           <h2 id="media-title" className="font-display text-display-md text-white">
             {home.media.heading}
           </h2>
@@ -28,6 +29,27 @@ export function MediaFeature() {
             </Link>
           </div>
         </Reveal>
+
+        <figure className="lg:col-span-5 lg:col-start-8">
+          <ImageReveal from="right" className="relative aspect-[4/3] rounded-frame shadow-lift">
+            <div className="relative h-full w-full">
+              <MediaImage
+                src="/media/services/candlelight-worship.jpg"
+                alt="A congregation worshipping with raised candles"
+                fill
+                sizes="(min-width: 1024px) 38vw, 100vw"
+                style={{ objectPosition: "50% 45%" }}
+              />
+            </div>
+            <div
+              aria-hidden
+              className="absolute inset-0 bg-[linear-gradient(0deg,rgba(26,12,45,.72),transparent_55%)]"
+            />
+            <figcaption className="absolute bottom-5 left-5 text-sm font-semibold text-white/85">
+              From our services
+            </figcaption>
+          </ImageReveal>
+        </figure>
       </div>
     </section>
   );

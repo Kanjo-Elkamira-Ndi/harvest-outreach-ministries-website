@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { home } from "@/content/site";
+import { MediaImage } from "@/components/shared/media-image";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
 
 /** Content guide §1.3 (Our mandate) and §1.4 (Discover our ministry). */
@@ -32,8 +33,22 @@ export function MandateSection() {
       <div className="container-site mt-20">
         <Link
           href="/about"
-          className="on-dark group relative grid overflow-hidden rounded-lg bg-kingdom p-8 text-white md:grid-cols-[1fr_auto] md:items-center md:gap-12 md:p-12"
+          className="on-dark group relative isolate grid overflow-hidden rounded-lg bg-kingdom p-8 text-white md:grid-cols-[1fr_auto] md:items-center md:gap-12 md:p-12"
         >
+          <div className="absolute inset-0 -z-20">
+            <MediaImage
+              src="/media/founders/apostle-ministering.jpg"
+              alt=""
+              fill
+              sizes="100vw"
+              tag={false}
+              style={{ objectPosition: "50% 30%" }}
+            />
+          </div>
+          <div
+            aria-hidden
+            className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(26,12,45,.94)_0%,rgba(26,12,45,.8)_52%,rgba(26,12,45,.45)_100%)]"
+          />
           <div className="gilt-edge absolute inset-y-0 left-0 w-[4px]" aria-hidden />
           <div
             aria-hidden

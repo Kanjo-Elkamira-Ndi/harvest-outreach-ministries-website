@@ -1,8 +1,9 @@
 import { HandHeart } from "lucide-react";
-import { contact, contactPage, seo, socialLinks } from "@/content/site";
+import { about, contact, contactPage, seo, socialLinks } from "@/content/site";
 import { congregations, getActiveBranches } from "@/server/queries/branches";
 import { PageHero, PhaseNotice } from "@/components/shared/page-hero";
 import { Pending } from "@/components/shared/pending";
+import { MediaImage } from "@/components/shared/media-image";
 import { BranchTimetable } from "@/components/shared/branch-timetable";
 import { SocialIcon } from "@/components/shared/social-icons";
 import { YouTubeLink } from "@/components/shared/youtube-link";
@@ -15,7 +16,12 @@ export default async function ContactPage() {
   const branches = congregations(await getActiveBranches());
   return (
     <>
-      <PageHero title={contactPage.heading} crumbs={[{ label: "Contact us" }]} intro={contactPage.intro[0]} />
+      <PageHero
+        title={contactPage.heading}
+        crumbs={[{ label: "Contact us" }]}
+        intro={contactPage.intro[0]}
+        image={{ src: about.branchPhoto.url, alt: about.branchPhoto.alt, position: "50% 55%" }}
+      />
 
       <section className="bg-white py-16 md:py-24">
         <div className="container-site grid gap-14 lg:grid-cols-12">
@@ -61,6 +67,21 @@ export default async function ContactPage() {
           </div>
 
           <div className="space-y-8 lg:col-span-6 lg:col-start-7">
+            <figure>
+              <div className="relative aspect-[16/10] overflow-hidden rounded-frame shadow-soft">
+                <MediaImage
+                  src="/media/services/candlelight-worship.jpg"
+                  alt="A congregation worshipping with raised candles"
+                  fill
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  style={{ objectPosition: "50% 45%" }}
+                />
+              </div>
+              <figcaption className="mt-3 text-sm text-stone">
+                Gather with us for worship, teaching and prayer.
+              </figcaption>
+            </figure>
+
             <PhaseNotice title="Contact form">
               <p>
                 The form (Phase 3) will ask for your full name, email address, an optional phone number, your reason

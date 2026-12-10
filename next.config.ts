@@ -14,6 +14,11 @@ const nextConfig: NextConfig = {
     return [
       { source: "/school-of-ministry", destination: "/ministries#school-of-ministry", permanent: false },
       { source: "/harvest-tribe-global", destination: "/about", permanent: false },
+      {
+        source: "/events/gathering-of-kingdom-lions-and-ministers-conference-2026",
+        destination: "/events/gathering-of-kingdom-lions-2-0",
+        permanent: false,
+      },
     ];
   },
   cacheComponents: true,

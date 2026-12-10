@@ -1,8 +1,16 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { MediaImage } from "@/components/shared/media-image";
 import { cn } from "@/lib/utils";
 
 type Crumb = { label: string; href?: string };
+
+export type HeroImage = {
+  src: string;
+  alt: string;
+  /** CSS object-position for the crop, e.g. "50% 30%". */
+  position?: string;
+};
 
 /**
  * Dark page header shared by inner pages; sits beneath the transparent nav.
@@ -15,6 +23,7 @@ export function PageHero({
   intro,
   label,
   crumbs,
+  image,
   children,
   className,
 }: {
@@ -23,6 +32,8 @@ export function PageHero({
   label?: string;
   /** Trail after "Home". Defaults to the page title. */
   crumbs?: Crumb[];
+  /** Photograph behind the hero copy; a dark gradient keeps the text legible. */
+  image?: HeroImage;
   children?: React.ReactNode;
   className?: string;
 }) {
@@ -34,11 +45,38 @@ export function PageHero({
         className,
       )}
     >
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-[radial-gradient(55%_75%_at_82%_10%,rgba(212,175,55,.16),transparent_60%),radial-gradient(50%_70%_at_0%_100%,rgba(75,29,114,.85),transparent_70%)]"
-      />
-      <ArchArt className="absolute -right-24 bottom-0 -z-10 hidden h-[115%] w-auto opacity-80 md:block lg:right-[4%]" />
+      {image ? (
+        <>
+          <div className="absolute inset-0 -z-20">
+            <MediaImage
+              src={image.src}
+              alt={image.alt}
+              fill
+              preload
+              sizes="100vw"
+              tag={false}
+              style={{ objectPosition: image.position ?? "50% 50%" }}
+            />
+          </div>
+          <div aria-hidden className="absolute inset-0 -z-10 bg-kingdom/45" />
+          <div
+            aria-hidden
+            className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgba(26,12,45,.97)_0%,rgba(26,12,45,.88)_38%,rgba(26,12,45,.55)_72%,rgba(26,12,45,.3)_100%)]"
+          />
+          <div
+            aria-hidden
+            className="absolute inset-0 -z-10 bg-[radial-gradient(55%_75%_at_82%_10%,rgba(212,175,55,.12),transparent_60%)]"
+          />
+        </>
+      ) : (
+        <>
+          <div
+            aria-hidden
+            className="absolute inset-0 -z-10 bg-[radial-gradient(55%_75%_at_82%_10%,rgba(212,175,55,.16),transparent_60%),radial-gradient(50%_70%_at_0%_100%,rgba(75,29,114,.85),transparent_70%)]"
+          />
+          <ArchArt className="absolute -right-24 bottom-0 -z-10 hidden h-[115%] w-auto opacity-80 md:block lg:right-[4%]" />
+        </>
+      )}
       <div className="gilt-edge absolute inset-y-0 right-0 hidden w-[5px] opacity-70 md:block" aria-hidden />
 
       <div className="container-site">

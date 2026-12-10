@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { getUpcomingEvents, getUpcomingProgrammes } from "@/server/queries/events";
 import { eventsPage, seo } from "@/content/site";
 import { PageHero } from "@/components/shared/page-hero";
+import { MediaImage } from "@/components/shared/media-image";
 import { EventRow } from "@/components/shared/event-row";
 import { YouTubeLink } from "@/components/shared/youtube-link";
 import { Reveal } from "@/components/motion/reveal";
@@ -18,7 +19,16 @@ export default async function EventsPage() {
 
   return (
     <>
-      <PageHero title={eventsPage.heading} crumbs={[{ label: "Events" }]} intro={eventsPage.intro[0]} />
+      <PageHero
+        title={eventsPage.heading}
+        crumbs={[{ label: "Events" }]}
+        intro={eventsPage.intro[0]}
+        image={{
+          src: "/media/services/candlelight-service-2.jpg",
+          alt: "A congregation gathered for an evening service",
+          position: "50% 55%",
+        }}
+      />
 
       <section aria-label="Upcoming events" className="bg-white py-16 md:py-24">
         <div className="container-site">
@@ -28,8 +38,23 @@ export default async function EventsPage() {
             <Link
               key={u.id}
               href={`/events/${u.slug}`}
-              className="on-dark group relative mt-12 grid overflow-hidden rounded-lg bg-kingdom text-white md:grid-cols-[1fr_auto] md:items-end"
+              className="on-dark group relative isolate mt-12 grid overflow-hidden rounded-lg bg-kingdom text-white md:grid-cols-[1fr_auto] md:items-end"
             >
+              <div className="absolute inset-0 -z-20">
+                <MediaImage
+                  src={u.imageUrl}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 80vw, 100vw"
+                  tag={false}
+                  className="opacity-60"
+                  style={{ objectPosition: "50% 45%" }}
+                />
+              </div>
+              <div
+                aria-hidden
+                className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(26,12,45,.96)_0%,rgba(26,12,45,.82)_55%,rgba(26,12,45,.5)_100%)]"
+              />
               <div className="gilt-edge absolute inset-y-0 left-0 w-[4px]" aria-hidden />
               <div
                 aria-hidden

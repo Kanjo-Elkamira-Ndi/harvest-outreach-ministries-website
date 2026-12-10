@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { home } from "@/content/site";
+import { MediaImage } from "@/components/shared/media-image";
 import { Reveal } from "@/components/motion/reveal";
 
 /**
@@ -9,8 +10,20 @@ import { Reveal } from "@/components/motion/reveal";
  */
 export function OutreachSection() {
   const panels = [
-    { ...home.charity, href: "/charity", label: "Charity", extra: home.charity.note },
-    { ...home.testimony, href: "/testimonies", label: "Testimonies", extra: null },
+    {
+      ...home.charity,
+      href: "/charity",
+      label: "Charity",
+      extra: home.charity.note,
+      image: "/media/services/candlelight-service-1.jpg",
+    },
+    {
+      ...home.testimony,
+      href: "/testimonies",
+      label: "Testimonies",
+      extra: null,
+      image: "/media/services/candlelight-service-2.jpg",
+    },
   ];
   return (
     <section aria-label="Charity and testimonies" className="on-dark relative isolate overflow-hidden bg-kingdom text-white">
@@ -25,10 +38,22 @@ export function OutreachSection() {
             delay={i * 0.1}
             className={
               i === 0
-                ? "border-b border-white/10 py-20 md:border-r md:border-b-0 md:py-28 md:pr-14"
-                : "py-20 md:py-28 md:pl-14"
+                ? "relative isolate overflow-hidden border-b border-white/10 py-20 md:border-r md:border-b-0 md:py-28 md:pr-14"
+                : "relative isolate overflow-hidden py-20 md:py-28 md:pl-14"
             }
           >
+            <div className="absolute inset-0 -z-20">
+              <MediaImage
+                src={p.image}
+                alt=""
+                fill
+                sizes="(min-width: 768px) 50vw, 100vw"
+                tag={false}
+                className="opacity-45"
+                style={{ objectPosition: "50% 50%" }}
+              />
+            </div>
+            <div aria-hidden className="absolute inset-0 -z-10 bg-kingdom/75" />
             <p className="label-gold">{p.label}</p>
             <h2 className="mt-4 font-display text-display-md text-white">{p.heading}</h2>
             <p className="mt-5 max-w-md text-lg leading-relaxed text-white/75">{p.body}</p>

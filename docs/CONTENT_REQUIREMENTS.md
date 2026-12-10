@@ -7,7 +7,7 @@ verbatim (headings in sentence case): every page, the Founders' letter,
 mandate, history, mission, vision, values, ministries, branches, events,
 charity, testimonies, media, contact, footer and SEO titles. It resolves the
 earlier questions about the ministry name, the Founders' names and spelling
-(Apostle **Wesley** Munyah and Pastor Ethel **Wesley**), the "Hand of God"
+(Apostle **Westley** Munyah and Pastor Ethel **Wesley**), the "Hand of God"
 building (the Damas branch) and House of Transformation's location.
 
 ### Still needed (from the guide's own checklist, §12)
@@ -15,7 +15,7 @@ building (the Damas branch) and House of Transformation's location.
 - [ ] **History, 14 February 2007:** who "me" refers to, and "Brother" or
       "Pastor" Ernest. The paragraph is published as supplied, with a visible
       confirmation note.
-- [ ] **Biographies and photos:** full approved bios for Apostle Wesley
+- [ ] **Biographies and photos:** full approved bios for Apostle Westley
       Munyah, Pastor Ethel Wesley and Pastor Dr. Carine, plus a portrait of
       Pastor Dr. Carine.
 - [ ] **Leadership approval** of the mission, vision and values (published as

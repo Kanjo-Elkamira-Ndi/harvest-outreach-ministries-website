@@ -141,7 +141,7 @@ const SLIDES = [
     ctaLabel: "Discover our ministry",
     ctaLink: "/about",
     image: "/media/founders/apostle-preaching.jpg",
-    imageAlt: "Apostle Wesley Munyah preaching in ministerial robes",
+    imageAlt: "Apostle Westley Munyah preaching in ministerial robes",
     imagePosition: "62% 35%",
   },
   {

@@ -1,6 +1,7 @@
 import { PlaySquare } from "lucide-react";
-import { mediaPage, seo, youtube } from "@/content/site";
+import { leadership, mediaPage, seo, youtube } from "@/content/site";
 import { PageHero } from "@/components/shared/page-hero";
+import { MediaImage } from "@/components/shared/media-image";
 import { YouTubeLink } from "@/components/shared/youtube-link";
 import { Stagger, StaggerItem } from "@/components/motion/reveal";
 import { pageMetadata } from "@/lib/seo";
@@ -11,7 +12,16 @@ export const metadata = pageMetadata({ ...seo.media, path: "/media" });
 export default function MediaPage() {
   return (
     <>
-      <PageHero title={mediaPage.heading} crumbs={[{ label: "Media" }]} intro={mediaPage.intro}>
+      <PageHero
+        title={mediaPage.heading}
+        crumbs={[{ label: "Media" }]}
+        intro={mediaPage.intro}
+        image={{
+          src: "/media/founders/apostle-preaching.jpg",
+          alt: leadership.founder.imageAlt,
+          position: "64% 30%",
+        }}
+      >
         <div className="mt-10">
           <YouTubeLink label={mediaPage.channel.cta} className="text-white/80" />
         </div>
@@ -35,8 +45,20 @@ export default function MediaPage() {
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
             <h2 className="font-display text-display-sm text-kingdom">{mediaPage.featured.heading}</h2>
-            <div className="on-dark mt-6 grid aspect-video place-items-center rounded-lg bg-kingdom px-6 text-center text-white">
-              <div>
+            <div className="on-dark relative isolate mt-6 grid aspect-video place-items-center overflow-hidden rounded-lg bg-kingdom px-6 text-center text-white">
+              <div className="absolute inset-0 -z-20">
+                <MediaImage
+                  src="/media/services/candlelight-worship.jpg"
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  tag={false}
+                  className="opacity-45"
+                  style={{ objectPosition: "50% 45%" }}
+                />
+              </div>
+              <div aria-hidden className="absolute inset-0 -z-10 bg-kingdom/65" />
+              <div className="relative">
                 <PlaySquare className="mx-auto size-12 text-gold" aria-hidden />
                 <p className="mt-4 max-w-sm text-white/75">{mediaPage.featured.empty}</p>
                 {!youtube.url ? (
@@ -45,6 +67,48 @@ export default function MediaPage() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="stills" className="bg-champagne-50 py-16 md:py-20">
+        <div className="container-site">
+          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+            <h2 id="stills" className="font-display text-display-sm text-kingdom">
+              Stills from our services
+            </h2>
+            <p className="max-w-md text-sm text-stone">Photography from the life and worship of the ministry.</p>
+          </div>
+          <Stagger className="mt-8 grid gap-4 sm:grid-cols-3">
+            {[
+              {
+                src: "/media/church/hand-of-god-damas.jpg",
+                alt: "The Hand of God – Land of Grace and Mercy branch building in Damas",
+                position: "50% 55%",
+              },
+              {
+                src: "/media/services/teaching-service.jpg",
+                alt: "A minister teaching from the pulpit beside the flag of Cameroon",
+                position: "38% 50%",
+              },
+              {
+                src: "/media/services/candlelight-service-1.jpg",
+                alt: "Worshippers holding candles in the sanctuary",
+                position: "50% 50%",
+              },
+            ].map((img) => (
+              <StaggerItem key={img.src} className="overflow-hidden rounded-frame shadow-soft">
+                <div className="relative aspect-[4/3]">
+                  <MediaImage
+                    src={img.src}
+                    alt={img.alt}
+                    fill
+                    sizes="(min-width: 640px) 30vw, 100vw"
+                    style={{ objectPosition: img.position }}
+                  />
+                </div>
+              </StaggerItem>
+            ))}
+          </Stagger>
         </div>
       </section>
     </>
