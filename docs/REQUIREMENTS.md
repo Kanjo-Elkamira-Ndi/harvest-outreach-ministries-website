@@ -32,9 +32,9 @@ turns it into a checklist and records every ambiguity. Status key:
 | Our Branches | `/branches` | FR-55–60 | ✅ (addresses/phones pending) |
 | Events | `/events` | FR-08–13 | ✅ |
 | Event details | `/events/[slug]` | FR-12 | ✅ |
-| Registration | `/register` | FR-15–25 | 🟡 lists programmes; form is Phase 3 |
-| Harvest Tribe Global | `/harvest-tribe-global` | FR-63–66 | 🟡 notify-me form is Phase 3 |
-| Contact Us | `/contact` | FR-36–43 | 🟡 info done; form is Phase 3 |
+| Registration | `/register` | FR-15–25 | ✅ |
+| Harvest Tribe Global | `/harvest-tribe-global` | FR-63–66 | 🟡 notify-me form still to add |
+| Contact Us | `/contact` | FR-36–43 | ✅ |
 
 ## Functional requirements checklist
 
@@ -51,30 +51,30 @@ turns it into a checklist and records every ambiguity. Status key:
 | FR-11 | Register / Book Seat per event | ✅ links to `/register?event=` |
 | FR-12 | Event detail view | ✅ |
 | FR-13 | Ended events hidden from upcoming | ✅ `upcomingWhere()` in `server/queries/events.ts` |
-| FR-14 | Admin create/update/publish/remove events | ⬜ Phase 4 |
-| FR-15–25 | Registration form, validation, reference, confirmation, duplicate-click protection | ⬜ Phase 3 (schema ready: `Registration`, `RegistrationCounter`, `idempotencyKey`) |
-| FR-26 | Admin view/manage registrations | ⬜ Phase 4 |
+| FR-14 | Admin create/update/publish/remove events | ✅ `/admin/events` |
+| FR-15–25 | Registration form, validation, reference, confirmation, duplicate-click protection | ✅ `/register` + `server/services/registration.ts` |
+| FR-26 | Admin view/manage registrations | ✅ `/admin/registrations` (search, filters, cancel, notes, CSV) |
 | FR-27–30 | About Us | 🟡 awaiting content |
 | FR-31–35 | Ministries and School of Ministry | 🟡 awaiting content |
 | FR-36–39 | Contact section, branch locations, service times, social links | ✅ |
-| FR-40–43 | Contact form | ⬜ Phase 3 |
+| FR-40–43 | Contact form | ✅ `/contact` + `server/actions/public/contact.ts` |
 | FR-45/46 | ≥5 slides; image, headline, text, one CTA | ✅ |
 | FR-47 | Auto-advance 5–8 s; pause on hover/focus/touch | ✅ 7 s |
 | FR-48 | Pause/play, prev/next, dots | ✅ |
 | FR-49 | Swipe; arrow keys | ✅ |
 | FR-50 | Separate mobile/desktop images | ✅ `<picture>` art direction |
-| FR-51 | Admin add/edit/reorder/activate/schedule slides | ⬜ Phase 4 (schema ready) |
+| FR-51 | Admin add/edit/reorder/activate/schedule slides | ✅ `/admin/slides` |
 | FR-52 | Event-linked slides removed after event ends | ✅ `getActiveSlides()` |
 | FR-53 | Static first slide when single slide / no JS | ✅ |
 | FR-54 | No auto-advance with reduced motion | ✅ |
 | FR-55–57 | Branches page; branch fields; homepage summary | ✅ |
-| FR-58 | Service times admin-editable | ⬜ Phase 4 (stored in DB already) |
+| FR-58 | Service times admin-editable | ✅ `/admin/branches/[id]/services` |
 | FR-59 | Get Directions link | ✅ (search links until pins supplied) |
 | FR-60 | Group branches by country | ✅ `groupByCountry()` |
 | FR-61/62 | Founders with photos, titles, bios; based in Maryland | 🟡 awaiting content |
 | FR-63 | Harvest Tribe Global Coming Soon | ✅ |
-| FR-64 | Notify-me sign-up | ⬜ Phase 3 (schema ready: `NotifySubscriber`) |
-| FR-65 | Admin switches HTG to Active | ⬜ Phase 4 (`Branch.status`) |
+| FR-64 | Notify-me sign-up | 🟡 admin list and CSV export ✅; public form still to add |
+| FR-65 | Admin switches HTG to Active | ✅ branch status in `/admin/branches` |
 | FR-66 | Time-zone labels for USA services | ✅ `timeZoneLabel()` |
 
 ## Non-functional requirements
@@ -83,11 +83,11 @@ turns it into a checklist and records every ambiguity. Status key:
 |---|---|---|
 | NFR-01–04 | Performance, LCP ≤ 2.5 s | Static prerender + `use cache`; only slide 1 image eager; fonts self-hosted via `next/font`; LazyMotion (domAnimation) |
 | NFR-05 | Concurrent users | Stateless server, pooled Postgres |
-| NFR-06–10 | Usability | Consistent tokens, clear CTAs, toast/confirmation feedback (Phase 3) |
+| NFR-06–10 | Usability | Consistent tokens, clear CTAs, inline form confirmations and errors, loading/empty states |
 | NFR-11–15, 33 | Responsive, sticky header, off-canvas drawer, touch targets ≥ 44 px | ✅ |
 | NFR-34 | Lazy slide images | ✅ |
 | NFR-35 | Accessible carousel | ✅ roles, labels, live region, pause |
-| NFR-16–22 | Security | HTTPS at host; Argon2id; hashed session tokens; server-side RBAC; Zod validation; Prisma parameterised queries; React escaping; Postgres rate limiting (Phase 2–3) |
+| NFR-16–22 | Security | HTTPS at host; Argon2id; hashed session tokens; server-side RBAC; Zod validation; Prisma parameterised queries; React escaping; Postgres rate limiting; CSV formula-injection escaping |
 | NFR-23–27 | WCAG 2.2 AA | Contrast-checked tokens, focus rings, labels, reduced motion, skip link |
 | NFR-28–32 | Reliability, backups, modularity | Managed Postgres backups (Neon/Supabase), Prisma migrations, module boundaries |
 
@@ -117,7 +117,8 @@ NotifySubscriber, RateLimitBucket. See `docs/DATABASE.md`.
 4. **Conference times, venue, speakers** not given; shown as placeholders.
 5. **Duplicate registrations.** Proposed: one registration per email per
    programme; re-submitting returns the existing reference.
-6. **Reference prefix** `HOMY-YYYY-NNNN` (SRS example). Keep "HOMY"?
+6. **Reference prefix** `HTG-YYYY-NNNN` (Harvest Tribe Global), applied in the
+   public registration confirmation and the admin views.
 7. **Roles.** SUPER_ADMIN (everything + accounts), ADMIN (all content + personal
    data), EDITOR (public content only, no personal data — NFR-22).
 8. **Harvest Tribe Global in navigation.** The SRS nav list omits it; it is

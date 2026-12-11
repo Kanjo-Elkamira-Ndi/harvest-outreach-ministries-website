@@ -118,3 +118,24 @@ export function countryName(code: string): string {
     return code;
   }
 }
+
+/** `YYYY-MM-DD` for a date input (event dates are already UTC-midnight). */
+export function toDateInput(date: Date | null | undefined): string {
+  return date ? date.toISOString().slice(0, 10) : "";
+}
+
+/** `YYYY-MM-DDTHH:mm` in the church time zone, for datetime-local inputs. */
+export function toDateTimeLocal(date: Date | null | undefined): string {
+  if (!date) return "";
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: CHURCH_TZ,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(date);
+  const get = (type: Intl.DateTimeFormatPartTypes) => parts.find((p) => p.type === type)?.value ?? "00";
+  return `${get("year")}-${get("month")}-${get("day")}T${get("hour")}:${get("minute")}`;
+}

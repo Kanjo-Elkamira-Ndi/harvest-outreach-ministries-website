@@ -1,7 +1,9 @@
 import { Suspense } from "react";
 import { getAccountOverview } from "@/server/queries/admin-dashboard";
 import { ChangePasswordForm } from "@/components/admin/change-password-form";
+import { FormAlert } from "@/components/forms/form-alert";
 import { ROLE_LABEL } from "@/lib/roles";
+import { textParam } from "@/lib/search-params";
 
 export const metadata = { title: "Account" };
 
@@ -11,10 +13,13 @@ const dateTime = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Africa/Douala",
 });
 
-export default function AccountPage() {
+export default function AccountPage({ searchParams }: PageProps<"/admin/account">) {
   return (
     <div className="mx-auto max-w-6xl">
       <h1 className="font-display text-display-sm text-kingdom">Account & password</h1>
+      <Suspense fallback={<div className="mt-6 h-12 animate-pulse rounded bg-white" />}>
+        <ChangeNotice searchParams={searchParams} />
+      </Suspense>
       <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
         <section aria-labelledby="details" className="rounded-lg border bg-white p-6 md:p-8">
           <h2 id="details" className="font-display text-2xl font-semibold text-kingdom">
@@ -34,6 +39,19 @@ export default function AccountPage() {
           <ChangePasswordForm />
         </section>
       </div>
+    </div>
+  );
+}
+
+async function ChangeNotice({ searchParams }: { searchParams: PageProps<"/admin/account">["searchParams"] }) {
+  const params = await searchParams;
+  const forced = textParam(params, "change", 10) === "1";
+  if (!forced) return null;
+  return (
+    <div className="mt-6">
+      <FormAlert tone="success">
+        Choose a new password below before you continue. This replaces the temporary password you were given.
+      </FormAlert>
     </div>
   );
 }

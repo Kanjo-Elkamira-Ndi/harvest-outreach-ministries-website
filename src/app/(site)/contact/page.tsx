@@ -1,13 +1,14 @@
 import { HandHeart } from "lucide-react";
 import { about, contact, contactPage, seo, socialLinks } from "@/content/site";
 import { congregations, getActiveBranches } from "@/server/queries/branches";
-import { PageHero, PhaseNotice } from "@/components/shared/page-hero";
+import { PageHero } from "@/components/shared/page-hero";
 import { Pending } from "@/components/shared/pending";
 import { MediaImage } from "@/components/shared/media-image";
 import { BranchTimetable } from "@/components/shared/branch-timetable";
 import { SocialIcon } from "@/components/shared/social-icons";
 import { YouTubeLink } from "@/components/shared/youtube-link";
 import { pageMetadata } from "@/lib/seo";
+import { ContactForm } from "./contact-form";
 
 export const metadata = pageMetadata({ ...seo.contact, path: "/contact" });
 
@@ -82,14 +83,16 @@ export default async function ContactPage() {
               </figcaption>
             </figure>
 
-            <PhaseNotice title="Contact form">
-              <p>
-                The form (Phase 3) will ask for your full name, email address, an optional phone number, your reason
-                for getting in touch and your message, with a privacy acknowledgement. Reasons:{" "}
-                {contactPage.reasons.join(", ")}.
+            <div className="rounded-lg border bg-white p-6 shadow-soft md:p-8">
+              <h2 className="font-display text-display-sm text-kingdom">Send us a message</h2>
+              <p className="mt-2 text-stone">
+                Tell us how we can help. Our team reviews every message and replies using the contact details
+                you provide.
               </p>
-              <p className="mt-3">After sending, you’ll see: “{contactPage.confirmation}”</p>
-            </PhaseNotice>
+              <div className="mt-6">
+                <ContactForm />
+              </div>
+            </div>
 
             <div className="on-dark rounded-lg bg-kingdom p-8 text-white">
               <HandHeart className="size-8 text-gold" aria-hidden />

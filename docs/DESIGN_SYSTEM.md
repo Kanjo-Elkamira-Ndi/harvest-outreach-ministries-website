@@ -143,7 +143,7 @@ phones.
 underline (brackets dropped) and a tooltip. It is identifiable without breaking
 the layout. `PhaseNotice` marks features scheduled for a later phase.
 
-**Forms (Phase 3).** Labels above inputs, 44px fields, inline errors linked
+**Forms.** Labels above inputs, 44px fields, inline errors linked
 via `aria-describedby`, and a disabled submit with a spinner while pending.
 
 ## Motion

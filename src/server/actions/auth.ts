@@ -80,7 +80,7 @@ export async function login(
 
   const user = await db.user.findUnique({
     where: { email },
-    select: { id: true, passwordHash: true, isActive: true },
+    select: { id: true, passwordHash: true, isActive: true, mustChangePassword: true },
   });
   const valid = user
     ? await verifyPassword(user.passwordHash, parsed.data.password)
@@ -103,6 +103,8 @@ export async function login(
     maxAge: Math.floor(SESSION_MAX_MS / 1000),
   });
 
+  // Accounts created by an administrator choose their own password first.
+  if (user.mustChangePassword) redirect("/admin/account?change=1");
   redirect(safeAdminRedirect(formData.get("next")));
 }
 
@@ -144,7 +146,10 @@ export async function changePassword(
 
   await db.user.update({
     where: { id: session.user.id },
-    data: { passwordHash: await hashPassword(parsed.data.newPassword) },
+    data: {
+      passwordHash: await hashPassword(parsed.data.newPassword),
+      mustChangePassword: false,
+    },
   });
   // Any other device signed in with the old password is signed out.
   await invalidateUserSessions(session.user.id, session.sessionId);

@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { requireUser } from "@/server/auth/dal";
 import { AdminMobileNav, AdminSidebar } from "@/components/admin/admin-sidebar";
 import { UserMenu } from "@/components/admin/user-menu";
@@ -17,6 +18,9 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
 }
 
 async function Shell({ children }: { children: React.ReactNode }) {
+  // The panel is always request-time: sessions and clocks must never be
+  // prerendered into the static shell.
+  await connection();
   const user = await requireUser();
   return (
     <div className="flex min-h-dvh bg-muted/60">

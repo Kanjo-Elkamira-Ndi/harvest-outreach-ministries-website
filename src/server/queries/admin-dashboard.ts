@@ -49,6 +49,7 @@ export async function getAccountOverview() {
       fullName: true,
       email: true,
       role: true,
+      mustChangePassword: true,
       lastLoginAt: true,
       createdAt: true,
       _count: { select: { sessions: { where: { expiresAt: { gt: new Date() } } } } },

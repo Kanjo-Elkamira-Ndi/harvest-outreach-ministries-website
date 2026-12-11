@@ -11,7 +11,7 @@ snake_case (`@@map`/`@map`) to match the SRS; Prisma models are PascalCase.
 | `Session` / `sessions` | — | Server-side sessions; `id` = SHA-256 of cookie token. |
 | `Event` / `events` | Table 2 | Events and registrable programmes. Self-relation `parent_id` (conference → sub-programmes). |
 | `Registration` / `registrations` | Table 3 | One per participant per programme. |
-| `RegistrationCounter` / `registration_counters` | — | Per-year sequence for `HOMY-YYYY-NNNN`. |
+| `RegistrationCounter` / `registration_counters` | — | Per-year sequence for `HTG-YYYY-NNNN`. |
 | `Announcement` / `announcements` | Table 4 | `show_as_banner` drives the homepage banner. |
 | `ContactMessage` / `contact_messages` | Table 5 | Status NEW / READ / ARCHIVED. |
 | `Branch` / `branches` | Table 6 | Grouped by `country_code`; status ACTIVE / COMING_SOON / INACTIVE. |
@@ -51,13 +51,13 @@ snake_case (`@@map`/`@map`) to match the SRS; Prisma models are PascalCase.
 | — | `address`, `city`, `contact_email`, `description`, `image_url`, `expected_launch`, `display_order` | FR-56, FR-64 |
 | Carousel — | `eyebrow`, `image_alt`, `event_id`, `image_position` | context line, accessibility, FR-52, focal point for phone crops |
 
-## Reference numbers (Phase 3)
+## Reference numbers
 
 Inside one transaction:
 `upsert registration_counters (year) … last_value = last_value + 1 RETURNING`
 locks the row, so concurrent registrations get distinct, gap-free numbers.
-They are formatted as `HOMY-2026-0001`, and the client idempotency key makes
-retries return the same row.
+They are formatted as `HTG-2026-0001` (`HTG` = Harvest Tribe Global), and the
+client idempotency key makes retries return the same row.
 
 ## Workflow
 
@@ -80,10 +80,23 @@ provider's point-in-time recovery.
 - `branches.is_headquarters`, `tagline`, `established_year`: the USA
   headquarters, branch taglines and the dated history.
 
+## Forms and admin fields (migration `cms_forms`)
+
+- `events.capacity`, `registration_closes_at`: optional seat limit and
+  deadline. Capacity is checked inside the registration transaction, and the
+  deadline is evaluated in the church timezone.
+- `registrations.cancelled_at`, `cancelled_by_id`, `notes`: administrator
+  cancellation with an audit trail and private staff notes.
+- `contact_messages.phone`, `reason`, `privacy_accepted_at`, `notes`,
+  `read_at`, `archived_at`: the content guide's contact fields, the privacy
+  acknowledgement timestamp, and the admin read/archive workflow.
+- `users.must_change_password`: set when an administrator creates an account or
+  resets a password; cleared by the account's own password change.
+
 ## Content updates without the admin
 
-Until the admin modules ship (Phase 4), official content arrives as small,
-idempotent data scripts. `prisma/media.ts` maps the media team's photographs to
+Before the admin modules shipped, official content arrived as small, idempotent
+data scripts. `prisma/media.ts` maps the media team's photographs to
 events and slides; `applyMedia()` runs at the end of the seed and from
 `npx tsx prisma/media-2026-11.ts` for existing databases. It only replaces
 images still pointing at `/placeholders/`, so admin edits are never overwritten.

@@ -83,8 +83,8 @@ Ten photographs, now in `public/media/` (one held back in `media-inbox/`):
 - [ ] **Harvest Tribe Global** (carousel slide 5) still uses placeholder art.
 
 Everything below is currently a visible placeholder on the site. Static copy is
-edited in `src/content/site.ts`; database content is in `prisma/seed.ts` until
-the admin modules ship (Phase 4), after which administrators edit it directly.
+edited in `src/content/site.ts`; database content starts in `prisma/seed.ts` and
+can now be edited by administrators through the admin panel.
 
 ## Brand
 
