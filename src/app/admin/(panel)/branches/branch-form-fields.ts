@@ -205,7 +205,7 @@ export function serviceFields(service?: Service): AdminFormField[] {
       name: "endTime",
       label: "End time",
       type: "time",
-      hint: "Optional.",
+      hint: "Optional. A time earlier than the start means it ends the next day (e.g. Cross over night service).",
       defaultValue: service?.endTime ?? undefined,
     },
     {

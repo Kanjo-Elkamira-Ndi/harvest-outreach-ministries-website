@@ -4,7 +4,7 @@ import { brand } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 /**
- * Header/navigation logo: the official emblem (media team, November 2026)
+ * Header/navigation logo: the official emblem (media team, December 2026)
  * beside the typeset ministry name. The full lockup's lettering is illegible
  * at nav size, so small placements use the emblem only — see BrandLockup.
  */
@@ -56,14 +56,15 @@ export function Logo({
 }
 
 /**
- * The full official lockup (emblem + HARVEST + "From Glory to Glory").
- * Designed for dark grounds; used where it can be shown at ≥ 120px wide.
+ * The full official lockup (emblem + HARVEST OUTREACH MINISTRIES
+ * INTERNATIONAL). Designed for dark grounds; used where it can be shown at
+ * ≥ 180px wide.
  */
-export function BrandLockup({ className, sizes = "180px" }: { className?: string; sizes?: string }) {
+export function BrandLockup({ className, sizes = "240px" }: { className?: string; sizes?: string }) {
   return (
     <Image
       src={brand.lockup}
-      alt="Harvest — From Glory to Glory"
+      alt="Harvest Outreach Ministries International"
       width={brand.lockupWidth}
       height={brand.lockupHeight}
       sizes={sizes}

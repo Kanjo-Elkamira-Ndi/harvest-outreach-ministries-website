@@ -78,7 +78,7 @@ export default function MediaPage() {
             </h2>
             <p className="max-w-md text-sm text-stone">Photography from the life and worship of the ministry.</p>
           </div>
-          <Stagger className="mt-8 grid gap-4 sm:grid-cols-3">
+          <Stagger className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[
               {
                 src: "/media/church/hand-of-god-damas.jpg",
@@ -86,14 +86,29 @@ export default function MediaPage() {
                 position: "50% 55%",
               },
               {
-                src: "/media/services/teaching-service.jpg",
-                alt: "A minister teaching from the pulpit beside the flag of Cameroon",
-                position: "38% 50%",
+                src: "/media/founders/school of ministry.jpg",
+                alt: "A School of Ministry session in progress",
+                position: "50% 40%",
               },
               {
-                src: "/media/services/candlelight-service-1.jpg",
-                alt: "Worshippers holding candles in the sanctuary",
-                position: "50% 50%",
+                src: "/media/founders/choir ministrationj.jpg",
+                alt: "The choir ministering during a service",
+                position: "50% 45%",
+              },
+              {
+                src: "/media/founders/christian gathering Acacia.jpg",
+                alt: "A congregation gathered for worship at the Acacia branch",
+                position: "50% 45%",
+              },
+              {
+                src: "/media/founders/christain gathering at Damas.jpg",
+                alt: "A congregation gathered for worship at the Damas branch",
+                position: "50% 45%",
+              },
+              {
+                src: "/media/founders/gathering acacia.jpg",
+                alt: "A church gathering in Acacia",
+                position: "50% 45%",
               },
             ].map((img) => (
               <StaggerItem key={img.src} className="overflow-hidden rounded-frame shadow-soft">

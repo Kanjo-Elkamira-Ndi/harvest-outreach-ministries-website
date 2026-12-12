@@ -102,7 +102,7 @@ events and slides; `applyMedia()` runs at the end of the seed and from
 images still pointing at `/placeholders/`, so admin edits are never overwritten.
 
 `prisma/content.ts` (`applyContentGuide()`) holds the December 2026 content
-guide: branches, the Gathering 2.0, the banner and slides. It runs last in the
+guide: branches, The Gathering of Kingdom Lions, the banner and slides. It runs last in the
 seed, and from `npx tsx prisma/content-2026-12.ts` for existing databases.
 Unlike the media script it **overwrites** those rows, because it is official
 copy. Stop running it once administrators edit that content in the admin.

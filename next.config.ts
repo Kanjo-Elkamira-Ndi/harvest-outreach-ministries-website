@@ -16,7 +16,12 @@ const nextConfig: NextConfig = {
       { source: "/harvest-tribe-global", destination: "/about", permanent: false },
       {
         source: "/events/gathering-of-kingdom-lions-and-ministers-conference-2026",
-        destination: "/events/gathering-of-kingdom-lions-2-0",
+        destination: "/events/gathering-of-kingdom-lions",
+        permanent: false,
+      },
+      {
+        source: "/events/gathering-of-kingdom-lions-2-0",
+        destination: "/events/gathering-of-kingdom-lions",
         permanent: false,
       },
     ];

@@ -12,7 +12,7 @@ import { RegistrationForm, type RegistrationProgramme } from "./registration-for
 
 export const metadata = pageMetadata({
   title: "Register for an Event | Harvest Tribe Global",
-  description: "Register for The Gathering of Kingdom Lions 2.0 and other Harvest Tribe Global programmes.",
+  description: "Register for The Gathering of Kingdom Lions and other Harvest Tribe Global programmes.",
   path: "/register",
 });
 

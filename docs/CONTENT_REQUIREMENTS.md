@@ -22,19 +22,21 @@ building (the Damas branch) and House of Transformation's location.
       supplied).
 - [ ] **Ministry departments:** official names and which are active. The page
       notes they await confirmation.
-- [ ] **Branch schedules:** confirm all three are current.
-- [ ] **USA headquarters:** public address, official email and telephone.
+- [x] **Branch schedules:** confirmed 12 December 2026 — Cross over night
+      service 6:00 PM – 1:00 AM; all other services at 5:00 PM.
+- [x] **USA headquarters:** Maryland, USA; `wesleynjohmunyah@gmail.com`;
+      `+1 (443) 243-1364` plus the three Cameroon numbers.
 - [ ] **Map links:** verified links (or exact addresses) for each branch.
       Search links are used until then.
-- [ ] **YouTube channel URL:** every "Watch on YouTube" button stays hidden,
-      with a visible note, until it is set in `src/content/site.ts` →
-      `youtube.url`.
-- [ ] **Social accounts:** reconfirm the Instagram and Facebook URLs. The
-      Instagram handle still reads "harvestoutreachministriesintl".
-- [ ] **Gathering 2.0 details:** venue, daily times, approved speakers,
+- [x] **YouTube channel URL:** `https://youtube.com/@harvestoutreachministriesintl`
+      is set in `src/content/site.ts`; the "Watch on YouTube" buttons are live.
+- [ ] **Social accounts:** the Facebook page is confirmed as "Apostle Wesley /
+      Harvest Outreach Ministries Int'l". The Instagram handle still reads
+      "harvestoutreachministriesintl" and needs reconfirmation.
+- [ ] **Gathering details:** venue, daily times, approved speakers,
       registration details, and whether "Ministers Conference", "The Gathering
-      of Kingdom Lions" and "All Night Services" remain the registration options
-      (SRS FR-18).
+      of Kingdom Lions" and "Cross over night service" remain the registration
+      options (SRS FR-18).
 - [ ] **Charity:** real activity reports, photographs and beneficiary consent.
 - [ ] **Testimonies:** real testimonies with documented permission. Never
       sample ones.
@@ -42,11 +44,36 @@ building (the Damas branch) and House of Transformation's location.
       are scheduled. They will be published as an event.
 - [ ] **Photography:** for each branch (only Hand of God has one), and for
       charity and outreach.
-- [ ] **Logo:** confirm whether the emblem with "TV" is the ministry's
-      official logo for Harvest Tribe Global.
+- [x] **Logo:** the official horizontal lockup was supplied on 12 December
+      2026 (`public/media/founders/logo.jpg`). It replaces the earlier emblem
+      and is processed by `scripts/process-logo.mjs`.
 
 The sections below predate the guide and are kept for the record; items the
 guide answered are superseded.
+
+## Received — 12 December 2026 (second photo batch and details)
+
+The following were supplied and are now on the site:
+
+| Used for | File |
+|---|---|
+| Official logo lockup | `media/founders/logo.jpg` |
+| Pastor Bishi Cyril | `media/founders/Pastor Bishi Cyril.jpg` |
+| Pastor Rose, Resident Pastor, Damas | `media/founders/Pastor Rose Resident Pastor Damas.jpg` |
+| Pastor Shalom | `media/founders/Pastor Shalom.jpg` |
+| Pastor Mama Eyongo | `media/founders/Pst Mama Eyongo.jpg` |
+| Pastor Mama Eyoum | `media/founders/Pst Mama Eyoum.jpg` |
+| Pastor Mama Jeanne | `media/founders/Pst Mama Jeanne.jpg` |
+| Resident Pastor, Acacia | `media/founders/resident Pastor Acacia.jpg` |
+| Charity page | `media/founders/charity 1.jpg`, `media/founders/charity 2.jpg` |
+| Media page / branches | `choir ministrationj.jpg`, `christian gathering Acacia.jpg`, `christain gathering at Damas.jpg`, `gathering acacia.jpg`, `christian gathering.jpg` |
+| School of Ministry | `media/founders/school of ministry.jpg` |
+
+Also confirmed: the apostle is named **Apostle Westley Munyah** and his wife
+**Pastor Ethel Wesley**; the programme formerly called "All Night Services" is
+**Cross over night service**; and "2.0" is removed from the Gathering name and
+slides. `pastor1.jpg` is an exact duplicate of `Pst Mama Eyongo.jpg` and is not
+referenced.
 
 ## Received — November 2026 (first photo batch)
 
@@ -60,7 +87,7 @@ Ten photographs, now in `public/media/` (one held back in `media-inbox/`):
 | Rev. Ethel portrait (About) | `media/founders/rev-ethel.jpg` |
 | Carousel slide 1, conference feature | `media/services/candlelight-worship.jpg` |
 | Carousel slide 3, Gathering of Kingdom Lions | `media/services/candlelight-service-2.jpg` |
-| Carousel slide 4, All Night Services | `media/services/candlelight-service-1.jpg` |
+| Carousel slide 4, Cross over night service | `media/services/candlelight-service-1.jpg` |
 | School of Ministry (homepage, page, event) | `media/services/teaching-service.jpg` |
 | About → history | `media/church/head-church.jpg` |
 | About → Our Founders (studio portrait) | `media/founders/founders-portrait.jpg` |
@@ -88,16 +115,17 @@ can now be edited by administrators through the admin panel.
 
 ## Brand
 
-- [x] Official logo — received (JPEG on black), processed into transparent PNGs
-      and icons by `scripts/process-logo.mjs`. A vector (SVG/AI/EPS) original
-      would still be better for print and very large sizes.
-- [ ] **Logo "TV".** The emblem reads "H" with "TV" beside it. Is this the
-      church's own logo, or the Harvest TV media-arm logo? If the church has a
-      separate mark, please send it.
-- [ ] Is **"From Glory to Glory"** (in the logo) the ministry's official tagline?
-- [ ] Confirm the public name: "Harvest Outreach Ministries **International**"
-      vs "Harvest Outreach Ministries **Yaoundé**" (both are used today).
-- [x] Favicon / app icon — generated from the logo emblem.
+- [x] Official logo — the December 2026 horizontal lockup ("Harvest Outreach
+      Ministries International", "Yaoundé - Cameroon") is processed into
+      transparent PNGs and icons by `scripts/process-logo.mjs`. A vector
+      (SVG/AI/EPS) original would still be better for print and very large
+      sizes.
+- [x] The earlier "H / TV" emblem question is superseded by the new lockup.
+- [x] "From Glory to Glory" no longer appears in the logo; the site tagline
+      remains "Raising People. Transforming Lives. Advancing God's Kingdom."
+- [x] Public name: the brand is **Harvest Tribe Global**; the legal/ministry
+      lockup reads **Harvest Outreach Ministries International**.
+- [x] Favicon / app icon — regenerated from the new logo emblem.
 
 ## Leadership (FR-61, FR-62)
 
@@ -132,7 +160,7 @@ For each of House of Glory, Land of Grace and Mercy, House of Transformation:
 ## Events (FR-10)
 
 - [ ] Gathering of Kingdom Lions & Ministers Conference: daily schedule, venue,
-      speakers, nightly All Night Service start time, description, banner image.
+      speakers, nightly Cross over night service times, description, banner image.
 - [ ] Is registration per programme (current model) or one registration for the
       whole conference?
 

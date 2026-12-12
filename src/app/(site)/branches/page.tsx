@@ -69,7 +69,7 @@ export default async function BranchesPage() {
           <p className="mt-3 text-stone">All service times are Cameroon local time ({timeZoneLabel("Africa/Douala")}).</p>
 
           <figure className="mt-10">
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {[
                 {
                   src: "/media/church/hand-of-god-damas.jpg",
@@ -77,14 +77,29 @@ export default async function BranchesPage() {
                   position: "50% 55%",
                 },
                 {
-                  src: "/media/services/candlelight-worship.jpg",
-                  alt: "A congregation worshipping with raised candles",
+                  src: "/media/founders/christian gathering Acacia.jpg",
+                  alt: "A congregation gathered for worship at the Acacia branch",
                   position: "50% 45%",
                 },
                 {
-                  src: "/media/services/teaching-service.jpg",
-                  alt: "A minister teaching from the pulpit beside the flag of Cameroon",
-                  position: "38% 50%",
+                  src: "/media/founders/christain gathering at Damas.jpg",
+                  alt: "A congregation gathered for worship at the Damas branch",
+                  position: "50% 45%",
+                },
+                {
+                  src: "/media/founders/gathering acacia.jpg",
+                  alt: "A church gathering in Acacia",
+                  position: "50% 45%",
+                },
+                {
+                  src: "/media/founders/christian gathering.jpg",
+                  alt: "A congregation gathered for a church service",
+                  position: "50% 45%",
+                },
+                {
+                  src: "/media/founders/choir ministrationj.jpg",
+                  alt: "The choir ministering during a service",
+                  position: "50% 45%",
                 },
               ].map((img) => (
                 <ImageReveal key={img.src} className="relative aspect-[4/3] rounded-frame shadow-soft">
@@ -137,7 +152,8 @@ export default async function BranchesPage() {
 
 function BranchFeature({ branch: b, flip }: { branch: BranchWithServices; flip: boolean }) {
   const midweek = b.services.filter((s) => s.type === "MIDWEEK");
-  const sunday = b.services.filter((s) => s.type !== "MIDWEEK");
+  const sunday = b.services.filter((s) => s.type === "SUNDAY");
+  const other = b.services.filter((s) => s.type === "OTHER");
   return (
     <Reveal as="div">
       <article id={b.slug} aria-labelledby={`b-${b.slug}`} className="grid scroll-mt-28 gap-10 border-t border-hairline pt-12 lg:grid-cols-12 lg:gap-14">
@@ -166,7 +182,7 @@ function BranchFeature({ branch: b, flip }: { branch: BranchWithServices; flip: 
           </p>
           {b.description ? <p className="mt-5 leading-relaxed text-charcoal/85">{b.description}</p> : null}
 
-          <dl className="mt-8 grid gap-6 border-t border-hairline pt-6 sm:grid-cols-2">
+          <dl className={other.length ? "mt-8 grid gap-6 border-t border-hairline pt-6 sm:grid-cols-3" : "mt-8 grid gap-6 border-t border-hairline pt-6 sm:grid-cols-2"}>
             <div>
               <dt className="text-sm font-semibold text-gold-deep">Midweek service</dt>
               {midweek.map((s) => (
@@ -185,6 +201,18 @@ function BranchFeature({ branch: b, flip }: { branch: BranchWithServices; flip: 
                 </dd>
               ))}
             </div>
+            {other.length ? (
+              <div>
+                <dt className="text-sm font-semibold text-gold-deep">Special service</dt>
+                {other.map((s) => (
+                  <dd key={s.id} className="mt-2">
+                    <span className="block font-medium text-charcoal">{s.name}</span>
+                    <span className="block text-sm text-stone">{weekdayLabel(s.dayOfWeek)}</span>
+                    <span className="text-stone lining-nums tabular-nums">{formatServiceRange(s.startTime, s.endTime)}</span>
+                  </dd>
+                ))}
+              </div>
+            ) : null}
           </dl>
 
           <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

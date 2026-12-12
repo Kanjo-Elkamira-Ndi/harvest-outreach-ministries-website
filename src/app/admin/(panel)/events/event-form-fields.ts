@@ -44,7 +44,7 @@ export function eventFields({
       section: "Event details",
       required: true,
       defaultValue: event?.title,
-      placeholder: "The Gathering of Kingdom Lions 2.0",
+      placeholder: "The Gathering of Kingdom Lions",
     },
     {
       name: "titleFr",
@@ -58,7 +58,7 @@ export function eventFields({
       label: "URL slug",
       hint: "Leave empty to generate it from the title.",
       defaultValue: event?.slug,
-      placeholder: "gathering-of-kingdom-lions-2-0",
+      placeholder: "gathering-of-kingdom-lions",
     },
     {
       name: "kind",

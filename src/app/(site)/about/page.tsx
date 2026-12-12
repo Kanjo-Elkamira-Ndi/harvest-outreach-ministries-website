@@ -106,6 +106,28 @@ export default function AboutPage() {
             <h3 className="font-display text-2xl font-semibold text-white">{leadership.team.heading}</h3>
             <p className="mt-3 leading-relaxed text-white/75">{leadership.team.body}</p>
           </div>
+
+          <div className="mt-14">
+            <h3 className="font-display text-2xl font-semibold text-white">{leadership.pastors.heading}</h3>
+            <p className="mt-3 max-w-2xl leading-relaxed text-white/75">{leadership.pastors.body}</p>
+            <ul className="mt-8 grid grid-cols-2 gap-x-5 gap-y-9 sm:grid-cols-3 lg:grid-cols-4">
+              {leadership.pastors.people.map((person) => (
+                <li key={person.name}>
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-frame bg-white/5">
+                    <MediaImage
+                      src={person.imageUrl}
+                      alt={person.imageAlt}
+                      fill
+                      sizes="(min-width: 1024px) 18vw, (min-width: 640px) 30vw, 45vw"
+                      style={{ objectPosition: person.imagePosition }}
+                    />
+                  </div>
+                  <h4 className="mt-4 font-display text-xl leading-tight font-semibold text-white">{person.name}</h4>
+                  <p className="mt-1 text-sm text-gold">{person.role}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 

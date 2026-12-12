@@ -18,15 +18,15 @@ const BRANCHES = [
     data: {
       name: "Harvest Tribe Global Headquarters",
       tagline: "One ministry with a global vision",
-      location: "United States of America",
-      city: "[City to be confirmed]",
-      address: "[Approved public address to be confirmed]",
+      location: "Maryland, USA",
+      city: "Maryland",
+      address: "Maryland, USA",
       countryCode: "US",
       timezone: "America/New_York",
       description:
-        "The headquarters of Harvest Tribe Global is in the United States of America. From the headquarters, the ministry's global vision and work are supported in collaboration with its leadership and branches.",
-      // HQ contact details are shown from site.ts (contact) until approved.
-      contactPhone: null,
+        "The headquarters of Harvest Tribe Global is in Maryland, United States of America. From the headquarters, the ministry's global vision and work are supported in collaboration with its leadership and branches.",
+      contactPhone: "+1 (443) 243-1364",
+      contactEmail: "wesleynjohmunyah@gmail.com",
       mapUrl: null,
       expectedLaunch: null,
       isHeadquarters: true,
@@ -79,43 +79,86 @@ const BRANCHES = [
 ];
 
 /** §5.1 — the featured event. Earlier slug kept as an alias for existing rows. */
-export const GATHERING_SLUG = "gathering-of-kingdom-lions-2-0";
-const GATHERING_OLD_SLUG = "gathering-of-kingdom-lions-and-ministers-conference-2026";
+export const GATHERING_SLUG = "gathering-of-kingdom-lions";
+/** Earlier slugs, kept as aliases so existing rows (and links) are migrated. */
+const GATHERING_OLD_SLUGS = [
+  "gathering-of-kingdom-lions-2-0",
+  "gathering-of-kingdom-lions-and-ministers-conference-2026",
+];
 
 const GATHERING = {
   slug: GATHERING_SLUG,
-  title: "The Gathering of Kingdom Lions 2.0",
-  titleFr: "Le Rassemblement des Lions du Royaume 2.0",
+  title: "The Gathering of Kingdom Lions",
+  titleFr: "Le Rassemblement des Lions du Royaume",
   theme: "The New Priesthood",
   themeFr: "Le Nouveau Sacerdoce",
   summary:
     "A special gathering for believers, ministers and Kingdom leaders under the theme “The New Priesthood”.",
   description: [
-    "The Gathering of Kingdom Lions 2.0 is a special gathering for believers, ministers and Kingdom leaders. Under the theme 'The New Priesthood', the programme is focused on spiritual growth, prayer, biblical teaching, ministerial strengthening and renewed commitment to Kingdom service.",
+    "The Gathering of Kingdom Lions is a special gathering for believers, ministers and Kingdom leaders. Under the theme 'The New Priesthood', the programme is focused on spiritual growth, prayer, biblical teaching, ministerial strengthening and renewed commitment to Kingdom service.",
     "It is an opportunity to come together, seek God, receive instruction from His Word and be encouraged to fulfil the responsibility of serving His purpose.",
     "Programme highlights may include ministers' sessions, teaching and impartation gatherings, corporate worship and prayer services, subject to the final approved programme.",
   ].join("\n\n"),
   venue: "[Official venue to be confirmed]",
-  timeLabel: "[Daily times to be confirmed]",
+  timeLabel: "Daily services at 5:00 PM; Cross over night service 6:00 PM – 1:00 AM",
   speakers: "[Approved speaker names to be confirmed]",
 };
 
 /** Sub-programmes offered at registration (SRS FR-18), linked to the Gathering. */
-const PROGRAMMES: Record<string, { summary: string; description: string }> = {
+type Programme = {
+  summary: string;
+  description: string;
+  title?: string;
+  timeLabel?: string;
+  /** Slug previously used for this programme, when it has been renamed. */
+  renameFrom?: string;
+};
+
+/**
+ * Weekly service schedule supplied by the ministry (December 2026):
+ * Cross over night service 6:00 PM – 1:00 AM; all other services begin at 5:00 PM.
+ */
+const SERVICES = {
+  "house-of-glory": [
+    { name: "Mid-week Service", type: "MIDWEEK", dayOfWeek: "THURSDAY", startTime: "17:00", endTime: null, displayOrder: 0 },
+    { name: "Cross over night service", type: "OTHER", dayOfWeek: "FRIDAY", startTime: "18:00", endTime: "01:00", displayOrder: 1 },
+    { name: "Super Sunday Service", type: "SUNDAY", dayOfWeek: "SUNDAY", startTime: "17:00", endTime: null, displayOrder: 2 },
+    { name: "Testimony Service", type: "SUNDAY", dayOfWeek: "SUNDAY", startTime: "17:00", endTime: null, displayOrder: 3 },
+  ],
+  "land-of-grace-and-mercy": [
+    { name: "Mid-week Service", type: "MIDWEEK", dayOfWeek: "WEDNESDAY", startTime: "17:00", endTime: null, displayOrder: 0 },
+    { name: "Cross over night service", type: "OTHER", dayOfWeek: "FRIDAY", startTime: "18:00", endTime: "01:00", displayOrder: 1 },
+    { name: "Super Celebration Service", type: "SUNDAY", dayOfWeek: "SUNDAY", startTime: "17:00", endTime: null, displayOrder: 2 },
+  ],
+  "house-of-transformation": [
+    { name: "Mid-week Service", type: "MIDWEEK", dayOfWeek: "THURSDAY", startTime: "17:00", endTime: null, displayOrder: 0 },
+    { name: "Cross over night service", type: "OTHER", dayOfWeek: "FRIDAY", startTime: "18:00", endTime: "01:00", displayOrder: 1 },
+    { name: "Arise and Shine Service", type: "SUNDAY", dayOfWeek: "SUNDAY", startTime: "17:00", endTime: null, displayOrder: 2 },
+  ],
+} as const;
+
+const PROGRAMMES: Record<string, Programme> = {
   "ministers-conference-2026": {
-    summary: "Ministers' sessions within The Gathering of Kingdom Lions 2.0, 22–31 December 2026.",
+    title: "Ministers Conference",
+    timeLabel: "Daily sessions at 5:00 PM",
+    summary: "Ministers' sessions within The Gathering of Kingdom Lions, 22–31 December 2026.",
     description:
-      "Sessions for ministers and Kingdom leaders as part of The Gathering of Kingdom Lions 2.0, focused on ministerial strengthening and renewed commitment to Kingdom service.\n\n[Session times and speakers to be confirmed.]",
+      "Sessions for ministers and Kingdom leaders as part of The Gathering of Kingdom Lions, focused on ministerial strengthening and renewed commitment to Kingdom service.\n\n[Session speakers to be confirmed.]",
   },
   "gathering-of-kingdom-lions-2026": {
-    summary: "The main gathering sessions of The Gathering of Kingdom Lions 2.0, 22–31 December 2026.",
+    title: "The Gathering of Kingdom Lions",
+    timeLabel: "Daily sessions at 5:00 PM",
+    summary: "The main gathering sessions of The Gathering of Kingdom Lions, 22–31 December 2026.",
     description:
-      "The main sessions of The Gathering of Kingdom Lions 2.0 under the theme 'The New Priesthood': teaching, impartation, worship and prayer.\n\n[Session times to be confirmed.]",
+      "The main sessions of The Gathering of Kingdom Lions under the theme 'The New Priesthood': teaching, impartation, worship and prayer.\n\n[Session speakers to be confirmed.]",
   },
-  "all-night-services-december-2026": {
-    summary: "Corporate worship and prayer services during The Gathering of Kingdom Lions 2.0.",
+  "cross-over-night-service-december-2026": {
+    renameFrom: "all-night-services-december-2026",
+    title: "Cross over night service",
+    timeLabel: "6:00 PM – 1:00 AM",
+    summary: "Cross over night service during The Gathering of Kingdom Lions, 22–31 December 2026.",
     description:
-      "Corporate worship and prayer services held as part of The Gathering of Kingdom Lions 2.0.\n\n[Service times to be confirmed.]",
+      "Cross over night service held as part of The Gathering of Kingdom Lions: corporate worship, prayer and waiting on God from 6:00 PM to 1:00 AM.\n\n[Venue to be confirmed.]",
   },
 };
 
@@ -124,7 +167,7 @@ const SLIDES = [
   {
     displayOrder: 1,
     eyebrow: "22–31 December 2026",
-    headline: "The Gathering of Kingdom Lions 2.0",
+    headline: "The Gathering of Kingdom Lions",
     subtext: "The New Priesthood: a special gathering for believers, ministers and Kingdom leaders.",
     ctaLabel: "Register now",
     ctaLink: "/register",
@@ -186,17 +229,46 @@ export async function applyContentGuide(db: Db, log: (msg: string) => void = () 
     log(`branch ${b.slug}: ${r.count ? "updated" : "missing"}`);
   }
 
-  // The Gathering of Kingdom Lions 2.0 (renamed from the SRS conference).
-  const gathering = await db.event.findFirst({
-    where: { slug: { in: [GATHERING_SLUG, GATHERING_OLD_SLUG] } },
-    select: { id: true },
-  });
+  // Weekly service schedule: Cross over night service overnight, everything
+  // else at 5:00 PM.
+  for (const [slug, services] of Object.entries(SERVICES)) {
+    const branch = await db.branch.findUnique({ where: { slug }, select: { id: true } });
+    if (!branch) {
+      log(`services ${slug}: branch missing`);
+      continue;
+    }
+    for (const s of services) {
+      const existing = await db.service.findFirst({
+        where: { branchId: branch.id, name: s.name },
+        select: { id: true },
+      });
+      if (existing) await db.service.update({ where: { id: existing.id }, data: s });
+      else await db.service.create({ data: { ...s, branchId: branch.id } });
+    }
+    await db.service.deleteMany({
+      where: { branchId: branch.id, name: { notIn: services.map((s) => s.name) } },
+    });
+    log(`services ${slug}: ${services.length} synced`);
+  }
+
+  // The Gathering of Kingdom Lions (renamed from the SRS conference). Prefer a
+  // row that already has the current slug so a rename never hits a duplicate.
+  const gathering =
+    (await db.event.findUnique({ where: { slug: GATHERING_SLUG }, select: { id: true } })) ??
+    (await db.event.findFirst({
+      where: { slug: { in: GATHERING_OLD_SLUGS } },
+      select: { id: true },
+    }));
   if (gathering) {
     await db.event.update({ where: { id: gathering.id }, data: GATHERING });
     log(`event ${GATHERING_SLUG}: updated`);
   }
-  for (const [slug, data] of Object.entries(PROGRAMMES)) {
-    const r = await db.event.updateMany({ where: { slug }, data });
+  for (const [slug, programme] of Object.entries(PROGRAMMES)) {
+    const { renameFrom, ...data } = programme;
+    const r = await db.event.updateMany({
+      where: { slug: { in: renameFrom ? [slug, renameFrom] : [slug] } },
+      data: { ...data, slug },
+    });
     log(`event ${slug}: ${r.count ? "updated" : "missing"}`);
   }
 
@@ -209,8 +281,8 @@ export async function applyContentGuide(db: Db, log: (msg: string) => void = () 
   // Homepage notice: the Gathering replaces the School of Ministry banner.
   const banner = await db.announcement.findFirst({ where: { showAsBanner: true }, orderBy: { publishDate: "desc" } });
   const bannerData = {
-    title: "The Gathering of Kingdom Lions 2.0",
-    content: "Join us for The Gathering of Kingdom Lions 2.0, “The New Priesthood”, from 22 to 31 December 2026.",
+    title: "The Gathering of Kingdom Lions",
+    content: "Join us for The Gathering of Kingdom Lions, “The New Priesthood”, from 22 to 31 December 2026.",
     linkLabel: "Event details",
     linkUrl: `/events/${GATHERING_SLUG}`,
     showAsBanner: true,

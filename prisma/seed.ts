@@ -59,8 +59,9 @@ async function seedBranches() {
       displayOrder: 1,
       services: [
         { name: "Mid-week Service", type: "MIDWEEK", dayOfWeek: "THURSDAY", startTime: "17:00", endTime: null },
-        { name: "Super Sunday Service", type: "SUNDAY", dayOfWeek: "SUNDAY", startTime: "07:00", endTime: "09:30" },
-        { name: "Testimony Service", type: "SUNDAY", dayOfWeek: "SUNDAY", startTime: "10:00", endTime: "12:30" },
+        { name: "Cross over night service", type: "OTHER", dayOfWeek: "FRIDAY", startTime: "18:00", endTime: "01:00" },
+        { name: "Super Sunday Service", type: "SUNDAY", dayOfWeek: "SUNDAY", startTime: "17:00", endTime: null },
+        { name: "Testimony Service", type: "SUNDAY", dayOfWeek: "SUNDAY", startTime: "17:00", endTime: null },
       ],
     },
     {
@@ -72,7 +73,8 @@ async function seedBranches() {
       displayOrder: 2,
       services: [
         { name: "Mid-week Service", type: "MIDWEEK", dayOfWeek: "WEDNESDAY", startTime: "17:00", endTime: null },
-        { name: "Super Celebration Service", type: "SUNDAY", dayOfWeek: "SUNDAY", startTime: "08:00", endTime: "10:30" },
+        { name: "Cross over night service", type: "OTHER", dayOfWeek: "FRIDAY", startTime: "18:00", endTime: "01:00" },
+        { name: "Super Celebration Service", type: "SUNDAY", dayOfWeek: "SUNDAY", startTime: "17:00", endTime: null },
       ],
     },
     {
@@ -84,7 +86,8 @@ async function seedBranches() {
       displayOrder: 3,
       services: [
         { name: "Mid-week Service", type: "MIDWEEK", dayOfWeek: "THURSDAY", startTime: "17:00", endTime: null },
-        { name: "Arise and Shine Service", type: "SUNDAY", dayOfWeek: "SUNDAY", startTime: "08:00", endTime: "10:30" },
+        { name: "Cross over night service", type: "OTHER", dayOfWeek: "FRIDAY", startTime: "18:00", endTime: "01:00" },
+        { name: "Arise and Shine Service", type: "SUNDAY", dayOfWeek: "SUNDAY", startTime: "17:00", endTime: null },
       ],
     },
   ] as const;
@@ -136,21 +139,21 @@ async function seedBranches() {
 
 async function seedEvents() {
   const conference = await db.event.upsert({
-    where: { slug: "gathering-of-kingdom-lions-and-ministers-conference-2026" },
+    where: { slug: "gathering-of-kingdom-lions" },
     update: {},
     create: {
-      slug: "gathering-of-kingdom-lions-and-ministers-conference-2026",
-      title: "The Gathering of Kingdom Lions & Ministers Conference",
-      summary: "December 22–31, 2026, accompanied by nightly powerful ALL NIGHT prayer services.",
+      slug: "gathering-of-kingdom-lions",
+      title: "The Gathering of Kingdom Lions",
+      summary: "December 22–31, 2026, accompanied by the nightly Cross over night service.",
       description:
-        "[Demo] Full conference description, speakers and daily programme to be provided by the church.\n\nThe conference runs from December 22 to 31, 2026, and is accompanied by nightly powerful ALL NIGHT prayer services.",
+        "[Demo] Full conference description, speakers and daily programme to be provided by the church.\n\nThe conference runs from December 22 to 31, 2026, and is accompanied by the nightly Cross over night service.",
       kind: "CONFERENCE",
       startDate: d("2026-12-22"),
       endDate: d("2026-12-31"),
       timeLabel: "[Daily times to be confirmed]",
       venue: "[Venue to be confirmed]",
       imageUrl: "/placeholders/event-conference.svg",
-      imageAlt: "Placeholder artwork for the Gathering of Kingdom Lions & Ministers Conference",
+      imageAlt: "Placeholder artwork for The Gathering of Kingdom Lions",
       status: "PUBLISHED",
       isFeatured: true,
       registrationOpen: true,
@@ -176,11 +179,11 @@ async function seedEvents() {
       imageUrl: "/placeholders/event-conference.svg",
     },
     {
-      slug: "all-night-services-december-2026",
-      title: "All Night Services",
-      summary: "Nightly powerful ALL NIGHT prayer services throughout the conference.",
+      slug: "cross-over-night-service-december-2026",
+      title: "Cross over night service",
+      summary: "Nightly Cross over night service throughout the conference, from 6:00 PM to 1:00 AM.",
       kind: "PRAYER" as const,
-      timeLabel: "[Nightly start time to be confirmed]",
+      timeLabel: "6:00 PM – 1:00 AM",
       imageUrl: "/placeholders/event-prayer.svg",
     },
   ];
@@ -256,7 +259,7 @@ async function seedSlides(conferenceId: string) {
       {
         eyebrow: "December 22–31, 2026",
         headline: "The Gathering of Kingdom Lions & Ministers Conference",
-        subtext: "December 22–31, 2026, with nightly ALL NIGHT prayer services.",
+        subtext: "December 22–31, 2026, with the nightly Cross over night service.",
         imageDesktopUrl: "/placeholders/slide-conference-desktop.svg",
         imageMobileUrl: "/placeholders/slide-conference-mobile.svg",
         imageAlt: "Placeholder artwork: rays of light for the December conference",

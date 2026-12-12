@@ -77,25 +77,25 @@ export const seo = {
 } as const;
 
 /**
- * Official logo (media team, November 2026), processed by
- * scripts/process-logo.mjs from media-inbox/logo-source.jpg.
+ * Official logo (media team, December 2026), processed by
+ * scripts/process-logo.mjs from public/media/founders/logo.jpg.
  */
 export const brand = {
   emblem: "/brand/logo-emblem.png",
   /** 128px palette PNG (~10 KB) for places that bypass next/image. */
   emblemSmall: "/brand/logo-emblem-128.png",
   lockup: "/brand/logo-full.png",
-  lockupWidth: 830,
-  lockupHeight: 904,
-  tagline: "From Glory to Glory",
+  lockupWidth: 1131,
+  lockupHeight: 224,
+  tagline: "Harvest Outreach Ministries International",
 } as const;
 
-/** Guide §9.1 — headquarters contact (all details awaiting approval). */
+/** Guide §9.1 — headquarters contact (confirmed December 2026). */
 export const contact = {
   country: "United States of America",
-  address: "[Approved public headquarters address to be confirmed]",
-  email: "[Official email to be confirmed]",
-  phone: "[Official telephone to be confirmed]",
+  address: "Maryland, USA",
+  email: "wesleynjohmunyah@gmail.com",
+  phone: "+1 (443) 243-1364 / 652 128 404 / 676 569 354 / 698 141 790",
   /** WhatsApp number in international format without "+", e.g. 2376XXXXXXXX. */
   whatsapp: "" as string,
 } as const;
@@ -115,7 +115,7 @@ export const socialLinks = [
   {
     platform: "facebook",
     label: "Facebook",
-    handle: "Harvest Tribe Global",
+    handle: "Apostle Wesley / Harvest Outreach Ministries Int'l",
     href: "https://www.facebook.com/share/19tLzaRjkx/",
   },
 ] as const;
@@ -127,7 +127,7 @@ export type SocialPlatform = (typeof socialLinks)[number]["platform"] | "youtube
  * "Watch on YouTube" button hides itself rather than linking nowhere.
  */
 export const youtube = {
-  url: "" as string,
+  url: "https://youtube.com/@harvestoutreachministriesintl?si=qvSnjbpxHdy84lcF" as string,
   label: "Watch on YouTube",
 } as const;
 
@@ -166,6 +166,66 @@ export const leadership = {
   team: {
     heading: "Our pastors, ministers and elders",
     body: "Harvest Tribe Global is supported by pastors, ministers and elders who faithfully serve in different areas of the ministry. Together, they contribute through teaching, pastoral care, prayer, leadership, discipleship, administration and service. We honour their commitment and recognise that the work of ministry is a shared assignment.",
+  },
+  /**
+   * Pastors and resident pastors photographed by the media team in December
+   * 2026. Names follow the supplied filenames; roles marked for the branches
+   * are the ones stated in the file names.
+   */
+  pastors: {
+    heading: "Our pastors and resident pastors",
+    body: "Meet some of the pastors who serve our branches and minister to our church family.",
+    people: [
+      {
+        name: "Pastor Bishi Cyril",
+        role: "Pastor",
+        imageUrl: "/media/founders/Pastor Bishi Cyril.jpg",
+        imageAlt: "Pastor Bishi Cyril",
+        imagePosition: "50% 22%",
+      },
+      {
+        name: "Pastor Rose",
+        role: "Resident Pastor, Damas",
+        imageUrl: "/media/founders/Pastor Rose Resident Pastor Damas.jpg",
+        imageAlt: "Pastor Rose, Resident Pastor of the Damas branch",
+        imagePosition: "50% 35%",
+      },
+      {
+        name: "Pastor Shalom",
+        role: "Pastor",
+        imageUrl: "/media/founders/Pastor Shalom.jpg",
+        imageAlt: "Pastor Shalom",
+        imagePosition: "50% 22%",
+      },
+      {
+        name: "Pastor Mama Eyongo",
+        role: "Pastor",
+        imageUrl: "/media/founders/Pst Mama Eyongo.jpg",
+        imageAlt: "Pastor Mama Eyongo",
+        imagePosition: "50% 22%",
+      },
+      {
+        name: "Pastor Mama Eyoum",
+        role: "Pastor",
+        imageUrl: "/media/founders/Pst Mama Eyoum.jpg",
+        imageAlt: "Pastor Mama Eyoum",
+        imagePosition: "50% 22%",
+      },
+      {
+        name: "Pastor Mama Jeanne",
+        role: "Pastor",
+        imageUrl: "/media/founders/Pst Mama Jeanne.jpg",
+        imageAlt: "Pastor Mama Jeanne",
+        imagePosition: "50% 25%",
+      },
+      {
+        name: "Resident Pastor, Acacia",
+        role: "Resident Pastor, Acacia",
+        imageUrl: "/media/founders/resident Pastor Acacia.jpg",
+        imageAlt: "Resident Pastor of the Acacia branch",
+        imagePosition: "50% 22%",
+      },
+    ],
   },
   /** Studio portrait of Apostle Westley Munyah and Pastor Ethel Wesley. */
   portrait: {
@@ -381,9 +441,9 @@ export const ministriesPage = {
     body: "Harvest Tribe Global periodically organises School of Ministry sessions to strengthen biblical understanding, deepen spiritual growth and equip believers for effective Kingdom service. These sessions are scheduled on announced dates. Details, including topics, dates, venues and registration information, will be shared through our Events page and official communication channels.",
     cta: "View announcements and events",
     image: {
-      url: "/media/services/teaching-service.jpg",
-      alt: "A minister teaching from the pulpit beside the flag of Cameroon",
-      position: "38% 50%",
+      url: "/media/founders/school of ministry.jpg",
+      alt: "A School of Ministry session in progress",
+      position: "50% 40%",
     },
   },
   serve: {
@@ -439,8 +499,20 @@ export const charityPage = {
   work: {
     heading: "See our work",
     body: "We invite you to explore the stories, photographs and videos that document our charity activities. These updates are shared to provide a transparent account of the work being done and to encourage a culture of compassion and service.",
-    /** Shown until real, consented activity reports are supplied. */
-    empty: "Updates from our charity and community outreach activities will be published here as they are documented.",
+    /** Shown alongside the photographs until written activity reports are supplied. */
+    empty: "More stories from our charity and community outreach activities will be published here as they are documented.",
+    gallery: [
+      {
+        src: "/media/founders/charity 1.jpg",
+        alt: "Members of the ministry gathered for a charity and community outreach activity",
+        caption: "Reaching out with practical love and compassion.",
+      },
+      {
+        src: "/media/founders/charity 2.jpg",
+        alt: "A community gathering during a Harvest Tribe Global charity activity",
+        caption: "Serving people and communities with the love of Christ.",
+      },
+    ],
   },
   enquire: {
     heading: "Partner or enquire",

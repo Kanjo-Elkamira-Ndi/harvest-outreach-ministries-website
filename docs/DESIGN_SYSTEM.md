@@ -16,22 +16,22 @@ art), a church window rather than a generic rounded rectangle.
 
 ## Logo
 
-The official logo (media team, November 2026) is a gold "H" emblem in a crown
-of thorns with wheat, above "HARVEST" and "From Glory to Glory". Source:
-`media-inbox/logo-source.jpg`. Run `node scripts/process-logo.mjs` to
-regenerate every asset after the source changes.
+The official logo (media team, December 2026) is a horizontal lockup: a gold
+and white emblem with "HARVEST OUTREACH MINISTRIES INTERNATIONAL" and
+"YAOUNDE - CAMEROON". Source: `public/media/founders/logo.jpg` (JPEG on black).
+Run `node scripts/process-logo.mjs` to regenerate every asset after the source
+changes.
 
 | Asset | Use |
 |---|---|
 | `public/brand/logo-emblem.png` (512, transparent) | Header, mobile menu, admin sidebar (`<Logo>`): emblem plus typeset name |
-| `public/brand/logo-full.png` (transparent) | Footer and sign-in panel (`<BrandLockup>`), dark grounds, at least 120px wide |
+| `public/brand/logo-full.png` (1131×224, transparent) | Footer and sign-in panel (`<BrandLockup>`), dark grounds, at least 180px wide |
 | `public/brand/logo-emblem-128.png` | Bible intro (bypasses the image optimizer) |
 | `src/app/icon.png`, `apple-icon.png`, `favicon.ico` | Browser and device icons |
 
 Rules:
 
-- Below 120px wide, use the emblem only. The "HARVEST" lettering becomes
-  illegible.
+- Below 180px wide, use the emblem only. The wordmark becomes illegible.
 - The lockup was designed for dark grounds. Prefer `kingdom` backgrounds.
 - Don't recolour, outline or add effects. Leave clear space of at least a
   quarter of the emblem width.

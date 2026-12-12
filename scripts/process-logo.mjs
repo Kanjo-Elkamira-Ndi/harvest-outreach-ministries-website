@@ -1,72 +1,49 @@
 /**
- * Turns the media team's logo (a JPEG on a solid black background) into
- * web-ready brand assets:
+ * Turns the media team's official logo (a JPEG on a solid black background)
+ * into web-ready brand assets:
  *
- *   public/brand/logo-full.png      transparent lockup (emblem + HARVEST + tagline)
+ *   public/brand/logo-full.png      transparent horizontal lockup
  *   public/brand/logo-emblem.png    transparent emblem only (square, 512px)
  *   public/brand/logo-emblem-128.png small palette PNG for non-optimized uses
  *   src/app/icon.png                512px emblem — browser/app icon
  *   src/app/apple-icon.png          180px emblem on brand purple (iOS has no transparency)
  *   src/app/favicon.ico             16/32/48px emblem
  *
- *   node scripts/process-logo.mjs [source]   (default: media-inbox/logo-source.jpg)
+ *   node scripts/process-logo.mjs [source]
+ *   (default: public/media/founders/logo.jpg)
  *
- * Background removal: the purple disc is detected and kept fully opaque;
- * everything outside it gets alpha from brightness and is "un-premultiplied"
- * against black, so gold edges and sparkles keep their glow instead of a dark
- * fringe when shown on white.
+ * The source is white/gold line art with a purple centre on pure black. Alpha
+ * is derived from brightness and then un-premultiplied against black, so the
+ * gold edges keep their glow instead of picking up a dark fringe on white.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import sharp from "sharp";
 
 const ROOT = process.cwd();
-const SRC = process.argv[2] ?? join(ROOT, "media-inbox", "logo-source.jpg");
+const SRC = process.argv[2] ?? join(ROOT, "public", "media", "founders", "logo.jpg");
 const BRAND = join(ROOT, "public", "brand");
 mkdirSync(BRAND, { recursive: true });
 
-const ALPHA_LOW = 12; // max(r,g,b) at or below → fully transparent
-const ALPHA_HIGH = 80; // at or above → fully opaque
+const ALPHA_LOW = 10; // max(r,g,b) at or below → fully transparent
+const ALPHA_HIGH = 70; // at or above → fully opaque
 
 const { data, info } = await sharp(SRC).removeAlpha().raw().toBuffer({ resolveWithObject: true });
 const { width: W, height: H } = info;
 const px = (x, y) => (y * W + x) * 3;
 
-// 1. Find the purple disc (inside the gold ring).
-let minX = W, minY = H, maxX = 0, maxY = 0;
-for (let y = 0; y < H; y++) {
-  for (let x = 0; x < W; x++) {
-    const i = px(x, y);
-    const [r, g, b] = [data[i], data[i + 1], data[i + 2]];
-    const purple = b > 45 && r > 25 && g < r * 0.6 && b > g + 30;
-    if (purple) {
-      if (x < minX) minX = x;
-      if (x > maxX) maxX = x;
-      if (y < minY) minY = y;
-      if (y > maxY) maxY = y;
-    }
-  }
-}
-const cx = (minX + maxX) / 2;
-const cy = (minY + maxY) / 2;
-const rDisc = Math.max(maxX - minX, maxY - minY) / 2;
-console.log(`disc centre (${cx.toFixed(0)}, ${cy.toFixed(0)}) radius ${rDisc.toFixed(0)}`);
-
-// 2. Build RGBA with un-premultiplied alpha outside the disc.
+// 1. Build RGBA. Everything is treated as artwork on black: brightness gives
+//    coverage, and the colour is "un-premultiplied" so it stays clean on white.
 const out = Buffer.alloc(W * H * 4);
 for (let y = 0; y < H; y++) {
   for (let x = 0; x < W; x++) {
     const i = px(x, y);
     const o = (y * W + x) * 4;
     const r = data[i], g = data[i + 1], b = data[i + 2];
-    const inside = Math.hypot(x - cx, y - cy) <= rDisc;
-    let a = 1;
-    if (!inside) {
-      const m = Math.max(r, g, b);
-      a = Math.min(1, Math.max(0, (m - ALPHA_LOW) / (ALPHA_HIGH - ALPHA_LOW)));
-    }
+    const m = Math.max(r, g, b);
+    const a = Math.min(1, Math.max(0, (m - ALPHA_LOW) / (ALPHA_HIGH - ALPHA_LOW)));
     if (a === 0) continue;
-    const un = (c) => (inside ? c : Math.min(255, Math.round(c / Math.max(a, (Math.max(r, g, b) || 1) / 255))));
+    const un = (c) => Math.min(255, Math.round(c / a));
     out[o] = un(r);
     out[o + 1] = un(g);
     out[o + 2] = un(b);
@@ -74,37 +51,51 @@ for (let y = 0; y < H; y++) {
   }
 }
 
-// 3. Trim to content.
-function bbox(x0, y0, x1, y1) {
+function bbox(x0, y0, x1, y1, threshold = 12) {
   let bx0 = x1, by0 = y1, bx1 = x0, by1 = y0;
   for (let y = y0; y < y1; y++)
     for (let x = x0; x < x1; x++)
-      if (out[(y * W + x) * 4 + 3] > 10) {
+      if (out[(y * W + x) * 4 + 3] > threshold) {
         if (x < bx0) bx0 = x;
         if (x > bx1) bx1 = x;
         if (y < by0) by0 = y;
         if (y > by1) by1 = y;
       }
+  if (bx0 > bx1 || by0 > by1) return { left: 0, top: 0, width: W, height: H };
   return { left: bx0, top: by0, width: bx1 - bx0 + 1, height: by1 - by0 + 1 };
 }
-const rgba = { raw: { width: W, height: H, channels: 4 } };
-const full = bbox(0, 0, W, H);
-await sharp(out, rgba).extract(full).resize({ width: 900, withoutEnlargement: true }).png({ compressionLevel: 9 }).toFile(join(BRAND, "logo-full.png"));
 
-// 4. Emblem: rows from the top down to the first near-empty row below the disc
-//    (the gap between the thorn ring and the HARVEST lettering).
-let emblemBottom = Math.min(H - 1, Math.round(cy + rDisc * 1.45));
-for (let y = Math.round(cy + rDisc * 1.05); y < H; y++) {
-  let opaque = 0;
-  for (let x = 0; x < W; x++) if (out[(y * W + x) * 4 + 3] > 40) opaque++;
-  if (opaque < 3) {
-    emblemBottom = y;
-    break;
+// 2. Full horizontal lockup.
+const full = bbox(0, 0, W, H);
+await sharp(out, { raw: { width: W, height: H, channels: 4 } })
+  .extract(full)
+  .png({ compressionLevel: 9 })
+  .toFile(join(BRAND, "logo-full.png"));
+
+// 3. Emblem: the first wide block of artwork on the left, before the wordmark.
+const activeColumns = new Array(W).fill(0);
+for (let x = 0; x < W; x++) {
+  let max = 0;
+  for (let y = 0; y < H; y++) max = Math.max(max, out[(y * W + x) * 4 + 3]);
+  activeColumns[x] = max;
+}
+let emblemRun = null;
+let runStart = -1;
+for (let x = 0; x <= W; x++) {
+  const active = x < W && activeColumns[x] > 20;
+  if (active && runStart < 0) runStart = x;
+  if (!active && runStart >= 0) {
+    if (x - runStart > 80) {
+      emblemRun = [runStart, x - 1];
+      break;
+    }
+    runStart = -1;
   }
 }
-const em = bbox(0, 0, W, emblemBottom);
+if (!emblemRun) emblemRun = [0, Math.min(W - 1, Math.round(full.width * 0.3))];
+const em = bbox(emblemRun[0], 0, emblemRun[1] + 1, H);
 const side = Math.max(em.width, em.height);
-const emblemBuf = await sharp(out, rgba)
+const emblemBuf = await sharp(out, { raw: { width: W, height: H, channels: 4 } })
   .extract(em)
   .extend({
     top: Math.floor((side - em.height) / 2),
@@ -118,9 +109,9 @@ const emblemBuf = await sharp(out, rgba)
 await sharp(emblemBuf).resize(512, 512).png({ compressionLevel: 9 }).toFile(join(BRAND, "logo-emblem.png"));
 // Small emblem for places that bypass the image optimizer (Bible intro).
 await sharp(emblemBuf).resize(128, 128).png({ palette: true, quality: 92, compressionLevel: 9 }).toFile(join(BRAND, "logo-emblem-128.png"));
-console.log(`full ${full.width}×${full.height}, emblem ${em.width}×${em.height} (bottom row ${emblemBottom})`);
+console.log(`full ${full.width}×${full.height}, emblem ${em.width}×${em.height} at x=${em.left}`);
 
-// 5. App icons.
+// 4. App icons.
 const APP = join(ROOT, "src", "app");
 // Icons are served as-is (not via the image optimizer), so palette-compress them.
 await sharp(emblemBuf).resize(512, 512).png({ palette: true, quality: 90, compressionLevel: 9 }).toFile(join(APP, "icon.png"));
@@ -129,7 +120,7 @@ await sharp({ create: { width: 180, height: 180, channels: 4, background: "#2210
   .png({ palette: true, quality: 90, compressionLevel: 9 })
   .toFile(join(APP, "apple-icon.png"));
 
-// 6. favicon.ico — PNG-compressed entries (supported by all current browsers).
+// 5. favicon.ico — PNG-compressed entries (supported by all current browsers).
 const sizes = [16, 32, 48];
 const pngs = await Promise.all(sizes.map((s) => sharp(emblemBuf).resize(s, s).png().toBuffer()));
 const header = Buffer.alloc(6 + 16 * sizes.length);

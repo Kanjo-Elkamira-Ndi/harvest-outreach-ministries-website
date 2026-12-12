@@ -11,7 +11,7 @@
 type Media = { url: string; alt: string; position?: string };
 
 export const EVENT_MEDIA: Record<string, Media> = {
-  "gathering-of-kingdom-lions-and-ministers-conference-2026": {
+  "gathering-of-kingdom-lions": {
     url: "/media/services/candlelight-worship.jpg",
     alt: "A packed congregation worshipping with raised candles",
   },
@@ -23,7 +23,7 @@ export const EVENT_MEDIA: Record<string, Media> = {
     url: "/media/services/candlelight-service-2.jpg",
     alt: "A congregation holding candles during an evening service",
   },
-  "all-night-services-december-2026": {
+  "cross-over-night-service-december-2026": {
     url: "/media/services/candlelight-service-1.jpg",
     alt: "Candlelight filling the sanctuary during a night prayer service",
   },

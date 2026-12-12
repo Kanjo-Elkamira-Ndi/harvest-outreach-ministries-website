@@ -40,7 +40,7 @@ export function slideFields({
       label: "Eyebrow",
       hint: "A short line above the headline.",
       defaultValue: slide?.eyebrow,
-      placeholder: "The Gathering of Kingdom Lions 2.0",
+      placeholder: "The Gathering of Kingdom Lions",
     },
     {
       name: "subtext",

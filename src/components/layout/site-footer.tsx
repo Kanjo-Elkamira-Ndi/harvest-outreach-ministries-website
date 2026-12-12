@@ -38,7 +38,7 @@ export async function SiteFooter() {
       <div className="container-site grid grid-cols-2 gap-x-6 gap-y-12 py-16 md:grid-cols-12 md:py-20">
         <div className="col-span-2 md:col-span-4">
           <Link href="/" className="inline-block rounded-sm" aria-label={`${site.name} — home`}>
-            <BrandLockup className="w-28 md:w-32" sizes="128px" />
+            <BrandLockup className="w-52 md:w-60" sizes="(min-width: 768px) 240px, 208px" />
           </Link>
           <p className="mt-6 font-display text-2xl leading-tight font-semibold text-white">{site.name}</p>
           <p className="mt-2 font-display text-lg text-champagne/80 italic">{footer.tagline}</p>

@@ -25,9 +25,9 @@ export default function CharityPage() {
         crumbs={[{ label: "Charity" }]}
         intro={charityPage.intro[0]}
         image={{
-          src: "/media/services/candlelight-service-1.jpg",
-          alt: "A congregation holding candles during an evening service",
-          position: "50% 50%",
+          src: "/media/founders/charity 1.jpg",
+          alt: "Members of the ministry gathered for a charity and community outreach activity",
+          position: "50% 45%",
         }}
       />
 
@@ -41,8 +41,8 @@ export default function CharityPage() {
               <ImageReveal from="left" className="relative aspect-[4/3] rounded-frame shadow-soft">
                 <div className="relative h-full w-full">
                   <MediaImage
-                    src="/media/services/candlelight-service-2.jpg"
-                    alt="A congregation gathered for an evening service"
+                    src="/media/founders/charity 2.jpg"
+                    alt="A community gathering during a Harvest Tribe Global charity activity"
                     fill
                     sizes="(min-width: 1024px) 45vw, 100vw"
                     style={{ objectPosition: "50% 55%" }}
@@ -50,7 +50,7 @@ export default function CharityPage() {
                 </div>
               </ImageReveal>
               <figcaption className="mt-3 text-sm text-stone">
-                Gathered in worship, sent to serve our neighbours.
+                Serving people and communities with the love of Christ.
               </figcaption>
             </figure>
           </Reveal>
@@ -75,14 +75,32 @@ export default function CharityPage() {
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-charcoal/85">{charityPage.work.body}</p>
           </div>
-          <div className="mt-12 grid place-items-center rounded-lg border border-dashed border-kingdom/20 bg-white px-6 py-16 text-center">
-            <span className="inline-flex size-12 items-center justify-center rounded-full bg-royal-100 text-royal">
-              <HeartHandshake className="size-6" aria-hidden />
-            </span>
-            <p className="mt-4 max-w-md text-stone">{charityPage.work.empty}</p>
-            <div className="mt-6">
-              <YouTubeLink label="Watch our outreach videos" variant="outline" className="text-sm text-stone" />
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
+            {charityPage.work.gallery.map((photo, index) => (
+              <figure key={photo.src}>
+                <ImageReveal from={index === 0 ? "left" : "right"} className="relative aspect-[4/3] rounded-frame shadow-soft">
+                  <div className="relative h-full w-full">
+                    <MediaImage
+                      src={photo.src}
+                      alt={photo.alt}
+                      fill
+                      sizes="(min-width: 768px) 45vw, 100vw"
+                      style={{ objectPosition: "50% 50%" }}
+                    />
+                  </div>
+                </ImageReveal>
+                <figcaption className="mt-3 text-sm text-stone">{photo.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <div className="mt-10 flex flex-col items-start gap-5 rounded-lg border border-dashed border-kingdom/20 bg-white px-6 py-8 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-start gap-4">
+              <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-royal-100 text-royal">
+                <HeartHandshake className="size-6" aria-hidden />
+              </span>
+              <p className="max-w-xl text-stone">{charityPage.work.empty}</p>
             </div>
+            <YouTubeLink label="Watch our outreach videos" variant="outline" className="shrink-0 text-sm text-stone" />
           </div>
         </div>
       </section>

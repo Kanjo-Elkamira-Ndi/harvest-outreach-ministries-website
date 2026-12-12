@@ -10,7 +10,7 @@ function ServiceLine({ s }: { s: Service }) {
     <div>
       <div className="font-medium text-charcoal">{s.type === "MIDWEEK" ? weekdayLabel(s.dayOfWeek) : s.name}</div>
       <div className="text-stone lining-nums tabular-nums">
-        {s.type !== "MIDWEEK" && s.dayOfWeek !== "SUNDAY" ? `${weekdayLabel(s.dayOfWeek)}, ` : null}
+        {s.type === "OTHER" ? `${weekdayLabel(s.dayOfWeek)}, ` : null}
         {formatServiceRange(s.startTime, s.endTime)}
       </div>
     </div>
@@ -45,16 +45,18 @@ export function BranchTimetable({ branches }: { branches: BranchWithServices[] }
         <caption className="sr-only">Service times for each branch</caption>
         <thead>
           <tr className="border-b border-kingdom/80 text-sm text-stone">
-            <th scope="col" className="w-[34%] py-4 pr-6 font-semibold">Branch</th>
-            <th scope="col" className="w-[18%] py-4 pr-6 font-semibold">Mid-week service</th>
-            <th scope="col" className="py-4 pr-6 font-semibold">Sunday services</th>
+            <th scope="col" className="w-[28%] py-4 pr-6 font-semibold">Branch</th>
+            <th scope="col" className="w-[16%] py-4 pr-6 font-semibold">Mid-week service</th>
+            <th scope="col" className="w-[22%] py-4 pr-6 font-semibold">Sunday services</th>
+            <th scope="col" className="w-[18%] py-4 pr-6 font-semibold">Special service</th>
             <th scope="col" className="py-4 font-semibold"><span className="sr-only">Directions</span></th>
           </tr>
         </thead>
         <tbody>
           {branches.map((b) => {
             const midweek = b.services.filter((s) => s.type === "MIDWEEK");
-            const sunday = b.services.filter((s) => s.type !== "MIDWEEK");
+            const sunday = b.services.filter((s) => s.type === "SUNDAY");
+            const other = b.services.filter((s) => s.type === "OTHER");
             return (
               <tr key={b.id} className="border-b border-hairline align-top transition-colors hover:bg-champagne-50/70">
                 <th scope="row" className="py-7 pr-6 font-normal">
@@ -69,6 +71,9 @@ export function BranchTimetable({ branches }: { branches: BranchWithServices[] }
                 </td>
                 <td className="py-7 pr-6">
                   <div className="grid gap-4 lg:grid-cols-2">{sunday.map((s) => <ServiceLine key={s.id} s={s} />)}</div>
+                </td>
+                <td className="py-7 pr-6">
+                  <div className="space-y-3">{other.map((s) => <ServiceLine key={s.id} s={s} />)}</div>
                 </td>
                 <td className="py-7 text-right whitespace-nowrap">
                   <Directions branch={b} />
@@ -97,9 +102,17 @@ export function BranchTimetable({ branches }: { branches: BranchWithServices[] }
               <div>
                 <dt className="text-xs font-semibold text-gold-deep">Sunday</dt>
                 <dd className="mt-1 space-y-3">
-                  {b.services.filter((s) => s.type !== "MIDWEEK").map((s) => <ServiceLine key={s.id} s={s} />)}
+                  {b.services.filter((s) => s.type === "SUNDAY").map((s) => <ServiceLine key={s.id} s={s} />)}
                 </dd>
               </div>
+              {b.services.some((s) => s.type === "OTHER") ? (
+                <div className="col-span-2">
+                  <dt className="text-xs font-semibold text-gold-deep">Special service</dt>
+                  <dd className="mt-1 space-y-3">
+                    {b.services.filter((s) => s.type === "OTHER").map((s) => <ServiceLine key={s.id} s={s} />)}
+                  </dd>
+                </div>
+              ) : null}
             </dl>
             <div className="mt-5">
               <Directions branch={b} />

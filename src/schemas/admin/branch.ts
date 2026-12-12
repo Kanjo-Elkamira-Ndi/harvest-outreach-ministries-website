@@ -76,11 +76,13 @@ export const serviceSchema = z
     displayOrder: orderInput,
   })
   .superRefine((value, ctx) => {
-    if (value.endTime && value.endTime <= value.startTime) {
+    // An end time earlier than the start time is a valid overnight service
+    // (for example Cross over night service, 18:00 – 01:00).
+    if (value.endTime && value.endTime === value.startTime) {
       ctx.addIssue({
         code: "custom",
         path: ["endTime"],
-        message: "The end time must be after the start time.",
+        message: "The end time must be different from the start time.",
       });
     }
   });

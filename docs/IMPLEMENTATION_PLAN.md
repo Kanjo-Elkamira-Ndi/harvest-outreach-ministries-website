@@ -53,7 +53,8 @@ authorization.
 ## Content guide (December 2026) ✅
 
 The official copy was applied across all pages, with new Charity, Testimonies
-and Media pages, the headquarters, the Gathering 2.0 and the history timeline.
+and Media pages, the headquarters, The Gathering of Kingdom Lions and the
+history timeline.
 See `REQUIREMENTS.md` → content guide changes.
 
 ## Phase 4: administration modules 🟡

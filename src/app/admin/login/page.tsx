@@ -20,7 +20,7 @@ export default function LoginPage({ searchParams }: PageProps<"/admin/login">) {
           className="absolute inset-0 -z-10 bg-[radial-gradient(70%_55%_at_70%_25%,rgba(212,175,55,.18),transparent_65%),radial-gradient(60%_60%_at_0%_100%,rgba(75,29,114,.9),transparent_70%)]"
         />
         <div className="gilt-edge absolute inset-y-0 right-0 w-[5px]" aria-hidden />
-        <BrandLockup className="w-40" sizes="160px" />
+        <BrandLockup className="w-64" sizes="256px" />
         <div className="mt-auto max-w-md">
           <p className="label-gold">Website administration</p>
           <p className="mt-4 font-display text-display-md leading-tight">
